@@ -153,9 +153,13 @@ export function AdminCmsClient({
         setAuthError(data.error || 'Kata sandi salah.');
         return;
       }
+      if (Array.isArray(data.projects)) {
+        setProjects(data.projects);
+      } else {
+        await fetchAllProjects();
+      }
       setAuthenticated(true);
       setPassword('');
-      await fetchAllProjects();
     } catch {
       setAuthError('Gagal terhubung ke server.');
     } finally {

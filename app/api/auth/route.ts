@@ -6,6 +6,7 @@ import {
   SESSION_COOKIE_OPTIONS,
   verifyPassword,
 } from '@/lib/auth';
+import { getProjects } from '@/lib/cms';
 
 export async function GET() {
   const authenticated = await isAdminAuthenticated();
@@ -25,7 +26,8 @@ export async function POST(request: Request) {
     }
 
     const token = createSessionToken();
-    const response = NextResponse.json({ authenticated: true });
+    const projects = await getProjects();
+    const response = NextResponse.json({ authenticated: true, projects });
     response.cookies.set(SESSION_COOKIE_NAME, token, SESSION_COOKIE_OPTIONS);
     return response;
   } catch {

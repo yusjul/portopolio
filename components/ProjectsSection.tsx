@@ -7,6 +7,7 @@ import {
   type ProjectItem,
 } from '@/data/portfolio';
 import Modal from './ui/Modal';
+import ProjectCard from './ProjectCard';
 
 interface ProjectsSectionProps {
   projects: ProjectItem[];
@@ -103,51 +104,14 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
           </div>
         ) : viewMode === 'grid' ? (
           /* Editorial Exhibition Plate Grid */
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14">
+          <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-10 sm:gap-y-14 pb-10 md:pb-0">
             {filteredProjects.map((project, idx) => (
-              <article
+              <ProjectCard
                 key={project.id}
-                onClick={() => setSelectedProject(project)}
-                className="group cursor-pointer space-y-3"
-              >
-                {/* Top Index Hairline */}
-                <div className="flex items-center justify-between font-mono text-[11px] text-ink-muted">
-                  <span className="text-terracotta font-medium">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <span className="uppercase tracking-[0.12em]">
-                    {project.subtitle || project.category}
-                  </span>
-                </div>
-
-                {/* Warm Paper Exhibition Mat + Sharp Framed Screenshot */}
-                <div className="border border-rule bg-mat p-2.5 sm:p-3.5 transition-colors duration-300 group-hover:border-rule-strong">
-                  <div className="aspect-[16/10] w-full overflow-hidden border border-rule/80 bg-sheet">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={project.image}
-                      alt={`Tangkapan layar ${project.title}`}
-                      loading="lazy"
-                      className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.018]"
-                    />
-                  </div>
-                </div>
-
-                {/* Editorial Caption */}
-                <div className="flex flex-col gap-1 pt-0.5">
-                  <div className="flex items-baseline justify-between gap-4">
-                    <h2 className="font-serif text-xl sm:text-2xl font-normal text-ink group-hover:text-terracotta transition-colors">
-                      {project.title}
-                    </h2>
-                    <span className="font-mono text-[11px] text-ink-muted shrink-0 group-hover:text-ink transition-colors">
-                      Detail →
-                    </span>
-                  </div>
-                  <p className="font-mono text-[11px] text-ink-muted truncate">
-                    {project.stack.join(' / ')}
-                  </p>
-                </div>
-              </article>
+                project={project}
+                index={idx}
+                onOpen={setSelectedProject}
+              />
             ))}
           </div>
         ) : (
