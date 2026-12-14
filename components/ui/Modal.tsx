@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { X } from 'lucide-react';
+import { Maximize2, Minimize2, X } from 'lucide-react';
 
 interface ModalProps {
   isOpen: boolean;
@@ -23,11 +23,19 @@ export const Modal: React.FC<ModalProps> = ({
   techStack,
   children,
 }) => {
+  const [zoomed, setZoomed] = useState(false);
+
   useEffect(() => {
     if (!isOpen) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        if (zoomed) {
+          setZoomed(false);
+        } else {
+          onClose();
+        }
+      }
     };
 
     document.body.style.overflow = 'hidden';
@@ -39,7 +47,12 @@ export const Modal: React.FC<ModalProps> = ({
       document.body.classList.remove('modal-open');
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, zoomed]);
+
+  const handleClose = () => {
+    setZoomed(false);
+    onClose();
+  };
 
   return (
     <AnimatePresence>
@@ -56,8 +69,8 @@ export const Modal: React.FC<ModalProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            onClick={onClose}
-            className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+            onClick={handleClose}
+            className="absolute inset-0 bg-black/75 backdrop-blur-sm"
           />
 
           {/* Modal Panel */}
@@ -66,10 +79,12 @@ export const Modal: React.FC<ModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-2xl border border-hairline-strong bg-surface shadow-2xl"
+            className={`relative z-10 w-full ${
+              zoomed ? 'max-w-6xl' : 'max-w-3xl'
+            } max-h-[90vh] overflow-y-auto rounded-2xl border border-hairline-strong bg-surface shadow-2xl transition-[max-width] duration-200`}
           >
             {/* Top Sticky Header */}
-            <div className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-hairline bg-surface/95 px-6 py-4 backdrop-blur-md">
+            <div className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-hairline bg-surface/95 px-5 sm:px-6 py-4 backdrop-blur-md">
               <div className="min-w-0">
                 {subtitle && (
                   <span className="block font-mono text-[11px] uppercase tracking-wider text-accent">
@@ -81,28 +96,49 @@ export const Modal: React.FC<ModalProps> = ({
                 </h3>
               </div>
 
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Tutup detail proyek"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-hairline bg-surface-elevated text-ink-secondary hover:border-hairline-strong hover:text-ink transition-colors cursor-pointer"
-              >
-                <X className="h-4 w-4" />
-              </button>
+              <div className="flex items-center gap-2 shrink-0">
+                {image && (
+                  <button
+                    type="button"
+                    onClick={() => setZoomed((z) => !z)}
+                    aria-label={zoomed ? 'Perkecil tampilan' : 'Perbesar tangkapan layar'}
+                    title={zoomed ? 'Perkecil tampilan' : 'Perbesar tangkapan layar'}
+                    className="hidden sm:inline-flex h-9 items-center gap-1.5 rounded-lg border border-hairline bg-surface-elevated px-3 font-mono text-[11px] text-ink-secondary hover:border-hairline-strong hover:text-ink transition-colors cursor-pointer"
+                  >
+                    {zoomed ? (
+                      <>
+                        <Minimize2 className="h-3.5 w-3.5" />
+                        <span>Normal</span>
+                      </>
+                    ) : (
+                      <>
+                        <Maximize2 className="h-3.5 w-3.5" />
+                        <span>Perbesar</span>
+                      </>
+                    )}
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={handleClose}
+                  aria-label="Tutup detail proyek"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-surface-elevated text-ink-secondary hover:border-hairline-strong hover:text-ink transition-colors cursor-pointer"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
             </div>
 
             {/* Body */}
-            <div className="p-6 sm:p-7 space-y-6">
+            <div className="p-5 sm:p-7 space-y-6">
               {image && (
-                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-hairline bg-surface-elevated">
+                <div className="relative overflow-hidden rounded-xl border border-hairline bg-surface-elevated">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={image}
-                    alt={title}
-                    className="h-full w-full object-cover object-top"
-                    onError={(e) => {
-                      e.currentTarget.style.display = 'none';
-                    }}
+                    alt={`Tangkapan layar ${title}`}
+                    className="w-full h-auto max-h-[65vh] object-contain bg-surface-elevated"
                   />
                 </div>
               )}
@@ -110,15 +146,15 @@ export const Modal: React.FC<ModalProps> = ({
               <div>{children}</div>
 
               {techStack && techStack.length > 0 && (
-                <div className="space-y-2.5 pt-1">
+                <div className="space-y-2.5 pt-4 border-t border-hairline">
                   <span className="block font-mono text-[11px] uppercase tracking-wider text-ink-muted">
-                    Teknologi yang Digunakan
+                    Detail Teknologi yang Digunakan
                   </span>
                   <div className="flex flex-wrap gap-2">
                     {techStack.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-md border border-hairline bg-surface-elevated px-2.5 py-1 font-mono text-xs text-ink-secondary"
+                        className="rounded-lg border border-hairline bg-surface-elevated px-3 py-1 font-mono text-xs text-ink-secondary"
                       >
                         {tech}
                       </span>

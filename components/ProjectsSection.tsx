@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, ExternalLink, FolderGit2 } from 'lucide-react';
+import { CheckCircle2, Cpu, Eye, Layers } from 'lucide-react';
 import {
   PROJECT_CATEGORIES,
   PROJECTS,
@@ -11,22 +11,17 @@ import {
 } from '@/data/portfolio';
 import Modal from './ui/Modal';
 
-function sanitizeUrl(url: string | undefined): string | undefined {
-  if (!url) return undefined;
-  try {
-    const parsed = new URL(url);
-    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
-      return url;
-    }
-    return undefined;
-  } catch {
-    return undefined;
-  }
-}
-
 export function ProjectsSection() {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('Semua');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = { Semua: PROJECTS.length };
+    for (const project of PROJECTS) {
+      counts[project.category] = (counts[project.category] || 0) + 1;
+    }
+    return counts;
+  }, []);
 
   const filteredProjects = useMemo(() => {
     if (activeCategory === 'Semua') return PROJECTS;
@@ -40,17 +35,17 @@ export function ProjectsSection() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-3 max-w-xl">
             <div className="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted">
-              01 — Karya Terpilih
+              01 — Karya & Proyek ({String(PROJECTS.length).padStart(2, '0')})
             </div>
             <h2 className="text-section-title text-ink">
-              Proyek & eksperimen teknis
+              Tangkapan layar & detail implementasi
             </h2>
             <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
-              Aplikasi web, perangkat utilitas, dan eksplorasi sistem yang dibangun untuk menyelesaikan kebutuhan nyata.
+              Kumpulan aplikasi web, sistem informasi, perangkat produktivitas, dan otomasi yang pernah dikerjakan beserta teknologi dan penerapan fiturnya.
             </p>
           </div>
 
-          {/* Interactive Filter Tabs */}
+          {/* Interactive Category Filter Tabs */}
           <div
             role="tablist"
             aria-label="Filter kategori proyek"
@@ -58,6 +53,7 @@ export function ProjectsSection() {
           >
             {PROJECT_CATEGORIES.map((category) => {
               const isActive = activeCategory === category;
+              const count = categoryCounts[category] || 0;
               return (
                 <button
                   key={category}
@@ -76,7 +72,12 @@ export function ProjectsSection() {
                       className="absolute inset-0 rounded-lg bg-surface-elevated border border-hairline shadow-2xs"
                     />
                   )}
-                  <span className="relative z-10">{category}</span>
+                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                    <span>{category}</span>
+                    <span className="font-mono text-[10px] opacity-65">
+                      {count}
+                    </span>
+                  </span>
                 </button>
               );
             })}
@@ -85,129 +86,90 @@ export function ProjectsSection() {
 
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredProjects.map((project, index) => {
-            const safeDemo = sanitizeUrl(project.demoUrl);
-            const safeGithub = sanitizeUrl(project.githubUrl);
+          {filteredProjects.map((project, index) => (
+            <motion.article
+              key={project.id}
+              layout
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.38, delay: Math.min(index * 0.03, 0.2) }}
+              onClick={() => setSelectedProject(project)}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-hairline bg-surface hover:border-hairline-strong transition-all duration-300 hover:-translate-y-0.5 cursor-pointer shadow-2xs hover:shadow-md"
+            >
+              {/* Real Screenshot Frame */}
+              <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-hairline bg-surface-elevated">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={project.image}
+                  alt={`Tangkapan layar ${project.title}`}
+                  loading="lazy"
+                  className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-50 group-hover:opacity-30 transition-opacity" />
 
-            return (
-              <motion.article
-                key={project.id}
-                layout
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.24) }}
-                onClick={() => setSelectedProject(project)}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-hairline bg-surface hover:border-hairline-strong transition-all duration-300 hover:-translate-y-0.5 cursor-pointer shadow-2xs hover:shadow-md"
-              >
-                {/* Clean Thumbnail Frame */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-hairline bg-surface-elevated">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                    onError={(e) => {
-                      e.currentTarget.style.display = 'none';
-                    }}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
+                {/* Top Badge + View Hint */}
+                <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                  <span className="rounded-md bg-black/70 backdrop-blur-md border border-white/10 px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-white">
+                    {project.tag}
+                  </span>
+                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-black/70 backdrop-blur-md border border-white/10 text-white/85 group-hover:text-white transition-colors">
+                    <Eye className="h-3.5 w-3.5" />
+                  </span>
+                </div>
+              </div>
 
-                  {/* Category & Live Badge */}
-                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                    <span className="rounded-md bg-black/65 backdrop-blur-md border border-white/10 px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-white">
-                      {project.tag}
-                    </span>
-                    {safeDemo && (
-                      <span className="inline-flex items-center gap-1.5 rounded-md bg-black/65 backdrop-blur-md border border-white/10 px-2 py-1 font-mono text-[10px] text-emerald-300">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                        Live
+              {/* Structured Content Body */}
+              <div className="flex flex-1 flex-col justify-between p-5 space-y-4">
+                <div className="space-y-2">
+                  <h3 className="font-display text-base font-bold text-ink group-hover:text-accent transition-colors leading-snug">
+                    {project.title}
+                  </h3>
+                  <p className="text-sm text-ink-secondary leading-relaxed line-clamp-2">
+                    {project.desc}
+                  </p>
+                </div>
+
+                {/* Stack & Feature Summary */}
+                <div className="space-y-3 pt-3 border-t border-hairline">
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.stack.slice(0, 3).map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-md bg-surface-elevated border border-hairline px-2 py-0.5 font-mono text-[10px] text-ink-muted"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                    {project.stack.length > 3 && (
+                      <span className="rounded-md bg-surface-elevated border border-hairline px-2 py-0.5 font-mono text-[10px] text-ink-muted">
+                        +{project.stack.length - 3}
                       </span>
                     )}
                   </div>
-                </div>
 
-                {/* Structured Content Body */}
-                <div className="flex flex-1 flex-col justify-between p-5 space-y-4">
-                  <div className="space-y-2">
-                    <div className="flex items-start justify-between gap-3">
-                      <h3 className="font-display text-base font-bold text-ink group-hover:text-accent transition-colors">
-                        {project.title}
-                      </h3>
-                      <ArrowUpRight className="h-4 w-4 shrink-0 text-ink-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" />
-                    </div>
-                    <p className="text-sm text-ink-secondary leading-relaxed line-clamp-2">
-                      {project.desc}
-                    </p>
-                  </div>
-
-                  {/* Stack & Action Row */}
-                  <div className="space-y-3 pt-2 border-t border-hairline">
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.stack.slice(0, 3).map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-md bg-surface-elevated border border-hairline px-2 py-0.5 font-mono text-[10px] text-ink-muted"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                      {project.stack.length > 3 && (
-                        <span className="rounded-md bg-surface-elevated border border-hairline px-2 py-0.5 font-mono text-[10px] text-ink-muted">
-                          +{project.stack.length - 3}
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-medium text-ink-muted group-hover:text-ink transition-colors">
-                        Lihat studi kasus
-                      </span>
-                      <div
-                        className="flex items-center gap-2"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        {safeGithub && (
-                          <a
-                            href={safeGithub}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`GitHub ${project.title}`}
-                            title="GitHub Repository"
-                            className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-hairline bg-surface-elevated text-ink-muted hover:text-ink hover:border-hairline-strong transition-colors"
-                          >
-                            <FolderGit2 className="h-3.5 w-3.5" />
-                          </a>
-                        )}
-                        {safeDemo && (
-                          <a
-                            href={safeDemo}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`Live Demo ${project.title}`}
-                            title="Buka Live Demo"
-                            className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-hairline bg-surface-elevated text-ink-muted hover:text-accent hover:border-hairline-strong transition-colors"
-                          >
-                            <ExternalLink className="h-3.5 w-3.5" />
-                          </a>
-                        )}
-                      </div>
-                    </div>
+                  <div className="flex items-center justify-between text-xs text-ink-muted">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px]">
+                      <Layers className="h-3.5 w-3.5 text-accent" />
+                      {project.features.length} Fitur Utama
+                    </span>
+                    <span className="font-medium group-hover:text-ink transition-colors">
+                      Lihat detail →
+                    </span>
                   </div>
                 </div>
-              </motion.article>
-            );
-          })}
+              </div>
+            </motion.article>
+          ))}
         </div>
       </div>
 
-      {/* Case Study Detail Modal */}
+      {/* Detailed Screenshot, Tech & Feature Modal */}
       <Modal
         isOpen={!!selectedProject}
         onClose={() => setSelectedProject(null)}
         title={selectedProject?.title || ''}
-        subtitle={selectedProject?.tag || ''}
+        subtitle={selectedProject ? `${selectedProject.category} · ${selectedProject.tag}` : ''}
         image={selectedProject?.image || ''}
         techStack={selectedProject?.stack || []}
       >
@@ -217,56 +179,37 @@ export function ProjectsSection() {
               {selectedProject.desc}
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="rounded-xl border border-hairline bg-surface-elevated/60 p-4 space-y-1.5">
-                <h4 className="font-mono text-[10px] uppercase tracking-wider text-ink-muted">
-                  Masalah
-                </h4>
-                <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
-                  {selectedProject.problem}
-                </p>
+            {/* Architecture Highlight */}
+            <div className="flex items-start gap-3 rounded-xl border border-hairline bg-surface-elevated/60 px-4 py-3.5">
+              <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-hairline bg-surface text-accent">
+                <Cpu className="h-4 w-4" />
               </div>
-              <div className="rounded-xl border border-hairline bg-surface-elevated/60 p-4 space-y-1.5">
-                <h4 className="font-mono text-[10px] uppercase tracking-wider text-ink-muted">
-                  Solusi
-                </h4>
-                <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
-                  {selectedProject.solution}
-                </p>
-              </div>
-              <div className="rounded-xl border border-hairline bg-accent-soft p-4 space-y-1.5">
-                <h4 className="font-mono text-[10px] uppercase tracking-wider text-accent">
-                  Hasil
-                </h4>
-                <p className="text-xs sm:text-sm font-medium text-ink leading-relaxed">
-                  {selectedProject.result}
-                </p>
+              <div className="space-y-0.5">
+                <div className="font-mono text-[10px] uppercase tracking-wider text-ink-muted">
+                  Arsitektur & Pendekatan Teknis
+                </div>
+                <div className="text-xs sm:text-sm font-semibold text-ink">
+                  {selectedProject.architecture}
+                </div>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-hairline">
-              {sanitizeUrl(selectedProject.demoUrl) && (
-                <a
-                  href={sanitizeUrl(selectedProject.demoUrl)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-xs font-semibold text-canvas hover:opacity-90 transition-opacity"
-                >
-                  <span>Buka Live Demo</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              )}
-              {sanitizeUrl(selectedProject.githubUrl) && (
-                <a
-                  href={sanitizeUrl(selectedProject.githubUrl)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-hairline-strong bg-surface-elevated px-4 py-2.5 text-xs font-semibold text-ink hover:bg-surface-muted transition-colors"
-                >
-                  <span>GitHub Repository</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              )}
+            {/* Implemented Features List */}
+            <div className="space-y-3">
+              <h4 className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                Penerapan Fitur Utama
+              </h4>
+              <ul className="space-y-2.5">
+                {selectedProject.features.map((feature) => (
+                  <li
+                    key={feature}
+                    className="flex items-start gap-2.5 rounded-xl border border-hairline bg-surface-elevated/40 px-3.5 py-3 text-xs sm:text-sm text-ink-secondary leading-relaxed"
+                  >
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-status mt-0.5" />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         )}
