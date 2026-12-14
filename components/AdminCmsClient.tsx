@@ -333,7 +333,7 @@ export function AdminCmsClient({
         <main className="flex-1 flex items-center justify-center p-5">
           <div className="w-full max-w-sm border border-rule bg-sheet p-7 sm:p-8 space-y-6">
             <div className="space-y-1.5">
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-terracotta">
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-signal">
                 CMS Admin
               </span>
               <h1 className="font-serif text-3xl font-normal text-ink">
@@ -375,7 +375,7 @@ export function AdminCmsClient({
               </div>
 
               {authError && (
-                <p className="text-xs text-terracotta font-mono">{authError}</p>
+                <p className="text-xs text-signal font-mono">{authError}</p>
               )}
 
               <button
@@ -402,7 +402,7 @@ export function AdminCmsClient({
               CMS Portofolio
             </span>
             {saving && (
-              <span className="font-mono text-[10px] uppercase tracking-wider text-terracotta">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-signal">
                 Menyimpan...
               </span>
             )}
@@ -421,7 +421,7 @@ export function AdminCmsClient({
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted hover:text-terracotta transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted hover:text-signal transition-colors cursor-pointer"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Keluar</span>
@@ -478,7 +478,7 @@ export function AdminCmsClient({
                 onClick={() => setStatusFilter(key)}
                 className={`pb-1 border-b transition-colors cursor-pointer ${
                   statusFilter === key
-                    ? 'border-terracotta text-terracotta font-medium'
+                    ? 'border-signal text-signal font-medium'
                     : 'border-transparent text-ink-muted hover:text-ink'
                 }`}
               >
@@ -538,7 +538,7 @@ export function AdminCmsClient({
                           className={`font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 border ${
                             isVisible
                               ? 'border-rule text-ink-secondary bg-sheet'
-                              : 'border-terracotta/40 text-terracotta bg-terracotta/5'
+                              : 'border-signal/40 text-signal bg-signal/5'
                           }`}
                         >
                           {isVisible ? 'Tampil' : 'Disembunyikan'}
@@ -617,7 +617,7 @@ export function AdminCmsClient({
                       type="button"
                       disabled={saving}
                       onClick={() => setDeleteTarget(project)}
-                      className="inline-flex items-center gap-1.5 border border-rule bg-sheet px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-ink-muted hover:border-terracotta hover:text-terracotta transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 border border-rule bg-sheet px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-ink-muted hover:border-signal hover:text-signal transition-colors cursor-pointer"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       <span>Hapus</span>
@@ -758,7 +758,7 @@ export function AdminCmsClient({
                       type="checkbox"
                       checked={draft.visible}
                       onChange={(e) => setDraft({ ...draft, visible: e.target.checked })}
-                      className="h-4 w-4 accent-terracotta"
+                      className="h-4 w-4 accent-signal"
                     />
                     <span>Tampilkan di halaman portofolio</span>
                   </label>
@@ -837,7 +837,7 @@ export function AdminCmsClient({
           />
           <div className="relative z-10 w-full max-w-sm border border-rule-strong bg-sheet p-6 space-y-5 shadow-2xl">
             <div className="space-y-2">
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-terracotta">
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-signal">
                 Konfirmasi Hapus
               </span>
               <h3 className="font-serif text-2xl text-ink">
@@ -858,7 +858,7 @@ export function AdminCmsClient({
               <button
                 type="button"
                 onClick={handleConfirmDelete}
-                className="bg-terracotta px-4 py-2 font-mono text-xs uppercase tracking-wider text-white hover:opacity-90 cursor-pointer"
+                className="bg-lime px-4 py-2 font-mono text-xs uppercase tracking-wider text-black hover:opacity-90 cursor-pointer"
               >
                 Hapus Permanen
               </button>
@@ -880,7 +880,7 @@ export function AdminCmsClient({
           />
           <div className="relative z-10 w-full max-w-sm border border-rule-strong bg-sheet p-6 space-y-5 shadow-2xl">
             <div className="space-y-2">
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-terracotta">
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-signal">
                 Reset Daftar
               </span>
               <h3 className="font-serif text-2xl text-ink">
@@ -913,7 +913,7 @@ export function AdminCmsClient({
       {/* Subtle Toast */}
       {toast && (
         <div className="fixed bottom-5 right-5 z-[250] flex items-center gap-2 border border-rule-strong bg-ink px-4 py-2.5 font-mono text-xs text-paper shadow-lg">
-          <Check className="h-3.5 w-3.5 text-terracotta" />
+          <Check className="h-3.5 w-3.5 text-signal" />
           <span>{toast}</span>
         </div>
       )}

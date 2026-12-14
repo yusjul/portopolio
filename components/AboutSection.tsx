@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { PROFILE, STACK_GROUPS, TIMELINE } from '@/data/portfolio';
 
 export function AboutSection() {
@@ -6,7 +6,7 @@ export function AboutSection() {
     <section id="tentang" className="border-t border-rule py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
         <div className="lg:col-span-5 space-y-4">
-          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-terracotta">
+          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">
             Tentang
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl font-normal text-ink leading-tight">

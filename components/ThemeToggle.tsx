@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from 'react';
 
@@ -8,7 +8,7 @@ export function ThemeToggle() {
     const nextDark = !isDark;
     document.documentElement.classList.toggle('dark', nextDark);
     try {
-      localStorage.setItem('yusjul-editorial-theme', nextDark ? 'dark' : 'light');
+      localStorage.setItem('yusjul-theme-v3', nextDark ? 'dark' : 'light');
     } catch {
       // ignore
     }

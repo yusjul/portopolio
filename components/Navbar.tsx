@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
@@ -51,7 +51,7 @@ export function Navbar({ activeSection }: NavbarProps) {
                   type="button"
                   onClick={() => handleNavClick(item.id)}
                   className={`font-mono text-[11px] uppercase tracking-[0.14em] transition-colors cursor-pointer ${
-                    isActive ? 'text-terracotta font-medium' : 'text-ink-muted hover:text-ink'
+                    isActive ? 'text-signal font-medium' : 'text-ink-muted hover:text-ink'
                   }`}
                 >
                   {item.label}

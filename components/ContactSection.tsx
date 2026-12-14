@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from 'react';
 import Link from 'next/link';
@@ -23,7 +23,7 @@ export function ContactSection() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-5 space-y-2">
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-terracotta">
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">
               Kontak
             </span>
             <p className="font-serif text-2xl sm:text-3xl text-ink leading-snug">
@@ -35,7 +35,7 @@ export function ContactSection() {
             <div className="flex flex-wrap items-center gap-3">
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="font-mono text-sm sm:text-base text-ink border-b border-rule-strong pb-0.5 hover:border-terracotta hover:text-terracotta transition-colors"
+                className="font-mono text-sm sm:text-base text-ink border-b border-rule-strong pb-0.5 hover:border-signal hover:text-signal transition-colors"
               >
                 {PROFILE.email}
               </a>
@@ -46,7 +46,7 @@ export function ContactSection() {
               >
                 {copied ? (
                   <>
-                    <Check className="h-3 w-3 text-terracotta" />
+                    <Check className="h-3 w-3 text-signal" />
                     <span>Tersalin</span>
                   </>
                 ) : (
@@ -84,6 +84,12 @@ export function ContactSection() {
         <div className="border-t border-rule pt-6 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] text-ink-muted">
           <span>© 2026 {PROFILE.fullName}</span>
           <div className="flex items-center gap-5">
+            <Link
+              href="/bio"
+              className="hover:text-ink transition-colors"
+            >
+              Link Bio
+            </Link>
             <Link
               href="/admin"
               className="hover:text-ink transition-colors"

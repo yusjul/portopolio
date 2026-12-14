@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState } from 'react';
 import { Maximize2, Minimize2, X } from 'lucide-react';
@@ -72,7 +72,7 @@ export const Modal: React.FC<ModalProps> = ({
         <div className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-rule bg-sheet/95 px-5 sm:px-6 py-4 backdrop-blur-sm">
           <div className="min-w-0">
             {subtitle && (
-              <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-terracotta">
+              <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-signal">
                 {subtitle}
               </span>
             )}

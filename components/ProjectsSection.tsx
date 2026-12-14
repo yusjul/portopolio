@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useMemo, useState } from 'react';
 import {
@@ -61,7 +61,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                     onClick={() => setActiveCategory(category)}
                     className={`text-xs transition-colors cursor-pointer ${
                       isActive
-                        ? 'text-terracotta font-medium underline underline-offset-4'
+                        ? 'text-signal font-medium underline underline-offset-4'
                         : 'text-ink-muted hover:text-ink'
                     }`}
                   >
@@ -124,10 +124,10 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                 onClick={() => setSelectedProject(project)}
                 className="group w-full py-4 grid grid-cols-12 gap-3 items-baseline text-left hover:bg-mat/60 px-2 -mx-2 transition-colors cursor-pointer"
               >
-                <span className="col-span-2 sm:col-span-1 font-mono text-xs text-terracotta">
+                <span className="col-span-2 sm:col-span-1 font-mono text-xs text-signal">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
-                <span className="col-span-10 sm:col-span-4 font-serif text-lg sm:text-xl text-ink group-hover:text-terracotta transition-colors">
+                <span className="col-span-10 sm:col-span-4 font-serif text-lg sm:text-xl text-ink group-hover:text-signal transition-colors">
                   {project.title}
                 </span>
                 <span className="col-span-6 sm:col-span-3 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">
@@ -171,7 +171,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                 <ul className="divide-y divide-rule border-t border-b border-rule text-sm text-ink-secondary">
                   {selectedProject.features.map((feature, i) => (
                     <li key={feature} className="py-2.5 flex items-baseline gap-3 leading-relaxed">
-                      <span className="font-mono text-[11px] text-terracotta shrink-0">
+                      <span className="font-mono text-[11px] text-signal shrink-0">
                         {String(i + 1).padStart(2, '0')}
                       </span>
                       <span>{feature}</span>

@@ -44,14 +44,16 @@ export function PortfolioShell({ projects }: PortfolioShellProps) {
   }, []);
 
   return (
-    <div className="min-h-screen bg-paper text-ink">
-      <Navbar activeSection={activeSection} />
-      <main>
-        <HeroSection />
-        <ProjectsSection projects={projects} />
-        <AboutSection />
-      </main>
-      <ContactSection />
+    <div className="grain min-h-screen bg-paper text-ink relative">
+      <div className="relative z-10">
+        <Navbar activeSection={activeSection} />
+        <main>
+          <HeroSection />
+          <ProjectsSection projects={projects} />
+          <AboutSection />
+        </main>
+        <ContactSection />
+      </div>
     </div>
   );
 }

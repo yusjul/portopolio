@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
@@ -19,7 +19,7 @@ export function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
     target: ref,
     offset: ['start end', 'end start'],
   });
-  const imageY = useTransform(scrollYProgress, [0, 1], ['-8%', '8%']);
+  const imageY = useTransform(scrollYProgress, [0, 1], ['-4%', '4%']);
 
   return (
     <motion.article
@@ -32,7 +32,7 @@ export function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
       className="group cursor-pointer space-y-2 sm:space-y-3 max-md:even:mt-10"
     >
       <div className="flex items-center justify-between gap-2 font-mono text-[10px] sm:text-[11px] text-ink-muted">
-        <span className="text-terracotta font-medium">
+        <span className="text-signal font-medium">
           {String(index + 1).padStart(2, '0')}
         </span>
         <span className="uppercase tracking-[0.1em] truncate">
@@ -46,7 +46,7 @@ export function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
             src={project.image}
             alt={`Tangkapan layar ${project.title}`}
             loading="lazy"
-            style={reduceMotion ? undefined : { y: imageY, scale: 1.18 }}
+            style={reduceMotion ? undefined : { y: imageY, scale: 1.08 }}
             className="h-full w-full object-cover object-top will-change-transform"
           />
         </div>
@@ -54,7 +54,7 @@ export function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
 
       <div className="space-y-0.5 pt-0.5">
         <div className="flex items-baseline justify-between gap-2">
-          <h2 className="font-serif text-base sm:text-2xl font-normal leading-tight text-ink group-hover:text-terracotta transition-colors">
+          <h2 className="font-serif text-base sm:text-2xl font-normal leading-tight text-ink group-hover:text-signal transition-colors">
             {project.title}
           </h2>
           <span className="hidden sm:inline font-mono text-[11px] text-ink-muted shrink-0 group-hover:text-ink transition-colors">

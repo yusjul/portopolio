@@ -29,9 +29,11 @@ export function HeroSection() {
             <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-ink-muted">
               {PROFILE.fullName} — {PROFILE.role}
             </p>
-            <h1 className="font-serif text-[2.35rem] sm:text-5xl lg:text-[3.6rem] font-normal tracking-[-0.02em] text-ink leading-[1.05]">
+            <h1 className="font-serif text-[2.5rem] sm:text-6xl lg:text-7xl text-ink leading-[1.02]">
               {PROFILE.headlinePre}
-              <em className="italic text-terracotta">{PROFILE.headlineItalic}</em>
+              <span className="inline-block -rotate-1 bg-lime px-2 text-black">
+                {PROFILE.headlineItalic}
+              </span>
               {PROFILE.headlinePost}
             </h1>
           </motion.div>
@@ -49,7 +51,7 @@ export function HeroSection() {
                 href={PROFILE.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-ink border-b border-rule-strong pb-0.5 hover:border-terracotta hover:text-terracotta transition-colors"
+                className="inline-flex items-center gap-1 text-ink border-b border-rule-strong pb-0.5 hover:border-signal hover:text-signal transition-colors"
               >
                 GitHub
                 <ArrowUpRight className="h-3 w-3" />
@@ -58,14 +60,14 @@ export function HeroSection() {
                 href={PROFILE.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-ink border-b border-rule-strong pb-0.5 hover:border-terracotta hover:text-terracotta transition-colors"
+                className="inline-flex items-center gap-1 text-ink border-b border-rule-strong pb-0.5 hover:border-signal hover:text-signal transition-colors"
               >
                 LinkedIn
                 <ArrowUpRight className="h-3 w-3" />
               </a>
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center gap-1 text-ink border-b border-rule-strong pb-0.5 hover:border-terracotta hover:text-terracotta transition-colors"
+                className="inline-flex items-center gap-1 text-ink border-b border-rule-strong pb-0.5 hover:border-signal hover:text-signal transition-colors"
               >
                 Email
                 <ArrowUpRight className="h-3 w-3" />
