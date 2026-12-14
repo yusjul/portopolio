@@ -10,56 +10,43 @@
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
   --color-surface-elevated: var(--surface-elevated);
-  --color-surface-muted: var(--surface-muted);
   --color-ink: var(--ink);
   --color-ink-secondary: var(--ink-secondary);
   --color-ink-muted: var(--ink-muted);
   --color-hairline: var(--hairline);
   --color-hairline-strong: var(--hairline-strong);
   --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-status: var(--status);
 }
 
 :root {
   color-scheme: light;
-  --canvas: #fafafa;
-  --surface: #ffffff;
+  --canvas: #ffffff;
+  --surface: #fafafa;
   --surface-elevated: #f4f4f5;
-  --surface-muted: #ececee;
-  --ink: #09090b;
-  --ink-secondary: #3f3f46;
+  --ink: #111113;
+  --ink-secondary: #52525b;
   --ink-muted: #71717a;
-  --hairline: rgba(9, 9, 11, 0.08);
-  --hairline-strong: rgba(9, 9, 11, 0.16);
-  --accent: #0284c7;
-  --accent-soft: rgba(2, 132, 199, 0.09);
-  --status: #059669;
-  --grid-dot: rgba(9, 9, 11, 0.06);
-  --spotlight-top: rgba(2, 132, 199, 0.06);
+  --hairline: rgba(17, 17, 19, 0.08);
+  --hairline-strong: rgba(17, 17, 19, 0.16);
+  --accent: #111113;
 }
 
 .dark {
   color-scheme: dark;
-  --canvas: #09090b;
-  --surface: #111114;
-  --surface-elevated: #18181c;
-  --surface-muted: #222228;
-  --ink: #fafafa;
-  --ink-secondary: #d4d4d8;
-  --ink-muted: #a1a1aa;
+  --canvas: #0b0b0c;
+  --surface: #121214;
+  --surface-elevated: #1a1a1d;
+  --ink: #f4f4f5;
+  --ink-secondary: #a1a1aa;
+  --ink-muted: #71717a;
   --hairline: rgba(255, 255, 255, 0.08);
   --hairline-strong: rgba(255, 255, 255, 0.16);
-  --accent: #38bdf8;
-  --accent-soft: rgba(56, 189, 248, 0.11);
-  --status: #10b981;
-  --grid-dot: rgba(255, 255, 255, 0.055);
-  --spotlight-top: rgba(56, 189, 248, 0.075);
+  --accent: #f4f4f5;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -69,22 +56,12 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Subtle architectural ambient backdrop — pure CSS, zero JS overhead */
-.bg-architectural {
-  background-image:
-    radial-gradient(ellipse 70% 42% at 50% -10%, var(--spotlight-top), transparent 72%),
-    radial-gradient(var(--grid-dot) 1px, transparent 1px);
-  background-size: 100% 100%, 28px 28px;
-  background-position: 0 0, 0 0;
-}
-
-/* Refined thin scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
@@ -96,32 +73,10 @@ body {
   border-radius: 9999px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--ink-muted);
-}
-
-/* Editorial typography helpers */
 .font-display {
   font-family: var(--font-display);
 }
 
-.text-hero {
-  font-family: var(--font-display);
-  font-size: clamp(2.25rem, 5.2vw, 4.25rem);
-  font-weight: 700;
-  line-height: 1.07;
-  letter-spacing: -0.035em;
-}
-
-.text-section-title {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3.4vw, 2.6rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.028em;
-}
-
-/* Hide nav gracefully when modal is active */
 body.modal-open header {
   opacity: 0;
   pointer-events: none;

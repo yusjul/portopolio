@@ -3,15 +3,13 @@
 import React, { useEffect, useState } from 'react';
 import { NAV_ITEMS } from '@/data/portfolio';
 import Navbar from '@/components/Navbar';
-import ScrollProgress from '@/components/ScrollProgress';
 import HeroSection from '@/components/HeroSection';
 import ProjectsSection from '@/components/ProjectsSection';
 import AboutSection from '@/components/AboutSection';
-import ExperienceSection from '@/components/ExperienceSection';
 import ContactSection from '@/components/ContactSection';
 
 export default function Home() {
-  const [activeSection, setActiveSection] = useState<string>('beranda');
+  const [activeSection, setActiveSection] = useState<string>('karya');
 
   useEffect(() => {
     const sectionIds = NAV_ITEMS.map((item) => item.id);
@@ -32,7 +30,7 @@ export default function Home() {
         }
       },
       {
-        rootMargin: '-25% 0px -50% 0px',
+        rootMargin: '-20% 0px -55% 0px',
         threshold: [0.1, 0.25, 0.5],
       }
     );
@@ -45,17 +43,14 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-canvas bg-architectural text-ink">
-      <ScrollProgress />
+    <div className="min-h-screen bg-canvas text-ink">
       <Navbar activeSection={activeSection} />
-
-      <main className="relative z-10">
+      <main>
         <HeroSection />
         <ProjectsSection />
         <AboutSection />
-        <ExperienceSection />
-        <ContactSection />
       </main>
+      <ContactSection />
     </div>
   );
 }
