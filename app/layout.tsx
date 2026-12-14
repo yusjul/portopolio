@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
+import { Inter, Newsreader, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -8,10 +8,11 @@ const inter = Inter({
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  style: ["normal", "italic"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -22,50 +23,36 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Muhammad Yusuf Julian — Portofolio",
+  title: "Muhammad Yusuf Julian — Arsip Karya",
   description:
-    "Portofolio Muhammad Yusuf Julian (Yusjul) — Mahasiswa Sistem Informasi yang berfokus pada pengembangan web modern, arsitektur data, dan antarmuka digital yang fungsional.",
+    "Arsip karya pengembangan web, sistem informasi operasional, digital signage hotel, dan otomasi oleh Muhammad Yusuf Julian.",
   keywords: [
     "Muhammad Yusuf Julian",
     "Yusjul",
     "Portofolio",
     "Sistem Informasi",
     "Web Developer",
-    "Frontend Engineer",
-    "Next.js",
-    "TypeScript",
   ],
   authors: [{ name: "Muhammad Yusuf Julian" }],
   icons: {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
   },
-  openGraph: {
-    title: "Muhammad Yusuf Julian — Portofolio",
-    description:
-      "Karya pengembangan web, perangkat utilitas, dan eksperimen data oleh Muhammad Yusuf Julian.",
-    type: "website",
-    locale: "id_ID",
-  },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
-    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+    { media: "(prefers-color-scheme: light)", color: "#f4f1ea" },
+    { media: "(prefers-color-scheme: dark)", color: "#161513" },
   ],
 };
 
 const themeInitScript = `
 (function() {
   try {
-    var stored = localStorage.getItem('yusjul-theme');
-    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var isDark = stored ? stored === 'dark' : true;
-    if (stored === 'system') isDark = prefersDark;
+    var stored = localStorage.getItem('yusjul-editorial-theme');
+    var isDark = stored === 'dark';
     document.documentElement.classList.toggle('dark', isDark);
-  } catch (e) {
-    document.documentElement.classList.add('dark');
-  }
+  } catch (e) {}
 })();
 `;
 
@@ -78,12 +65,12 @@ export default function RootLayout({
     <html
       lang="id"
       suppressHydrationWarning
-      className={`${inter.variable} ${jakarta.variable} ${geistMono.variable} dark h-full antialiased`}
+      className={`${inter.variable} ${newsreader.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-full bg-canvas text-ink selection:bg-accent/20 selection:text-ink flex flex-col">
+      <body className="min-h-full bg-paper text-ink selection:bg-terracotta/20 selection:text-ink flex flex-col">
         {children}
       </body>
     </html>

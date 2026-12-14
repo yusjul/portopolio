@@ -4,53 +4,53 @@
 
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, Cambria, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 
-  --color-canvas: var(--canvas);
-  --color-surface: var(--surface);
-  --color-surface-elevated: var(--surface-elevated);
+  --color-paper: var(--paper);
+  --color-mat: var(--mat);
+  --color-sheet: var(--sheet);
   --color-ink: var(--ink);
   --color-ink-secondary: var(--ink-secondary);
   --color-ink-muted: var(--ink-muted);
-  --color-hairline: var(--hairline);
-  --color-hairline-strong: var(--hairline-strong);
-  --color-accent: var(--accent);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-terracotta: var(--terracotta);
 }
 
 :root {
   color-scheme: light;
-  --canvas: #ffffff;
-  --surface: #fafafa;
-  --surface-elevated: #f4f4f5;
-  --ink: #111113;
-  --ink-secondary: #52525b;
-  --ink-muted: #71717a;
-  --hairline: rgba(17, 17, 19, 0.08);
-  --hairline-strong: rgba(17, 17, 19, 0.16);
-  --accent: #111113;
+  --paper: #f4f1ea;
+  --mat: #eae5da;
+  --sheet: #faf8f3;
+  --ink: #171614;
+  --ink-secondary: #4e4a44;
+  --ink-muted: #7e786f;
+  --rule: #d8d2c6;
+  --rule-strong: #b9b1a2;
+  --terracotta: #b5451b;
 }
 
 .dark {
   color-scheme: dark;
-  --canvas: #0b0b0c;
-  --surface: #121214;
-  --surface-elevated: #1a1a1d;
-  --ink: #f4f4f5;
-  --ink-secondary: #a1a1aa;
-  --ink-muted: #71717a;
-  --hairline: rgba(255, 255, 255, 0.08);
-  --hairline-strong: rgba(255, 255, 255, 0.16);
-  --accent: #f4f4f5;
+  --paper: #161513;
+  --mat: #201e1b;
+  --sheet: #1b1a17;
+  --ink: #efece6;
+  --ink-secondary: #b0aa9f;
+  --ink-muted: #7c766d;
+  --rule: #2d2a25;
+  --rule-strong: #46423a;
+  --terracotta: #e07248;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 4.5rem;
 }
 
 body {
-  background-color: var(--canvas);
+  background-color: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
   overflow-x: hidden;
@@ -65,16 +65,15 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: var(--paper);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--hairline-strong);
-  border-radius: 9999px;
+  background: var(--rule-strong);
 }
 
-.font-display {
-  font-family: var(--font-display);
+.font-serif {
+  font-family: var(--font-serif);
 }
 
 body.modal-open header {

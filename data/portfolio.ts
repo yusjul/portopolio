@@ -5,26 +5,31 @@ export type ProjectCategory =
   | 'Produktivitas & AI'
   | 'Media & Kreatif';
 
+export type ProjectCategoryValue = Exclude<ProjectCategory, 'Semua'>;
+
 export interface ProjectItem {
   id: string;
   title: string;
   subtitle: string;
-  category: Exclude<ProjectCategory, 'Semua'>;
+  category: ProjectCategoryValue;
   summary: string;
   image: string;
   stack: string[];
   features: string[];
+  visible: boolean;
 }
 
 export const PROFILE = {
   fullName: 'Muhammad Yusuf Julian',
   shortName: 'Yusuf Julian',
   role: 'Sistem Informasi · Makassar',
-  headline: 'Web developer & pembangun sistem operasional.',
+  headlinePre: 'Membangun web & ',
+  headlineItalic: 'sistem operasional',
+  headlinePost: ' yang benar-benar dipakai.',
   intro:
-    'Membangun aplikasi web, sistem kasir & inventaris, digital signage hotel, dan perangkat otomasi.',
+    'Fokus pada aplikasi web, sistem kasir & inventaris, digital signage hotel, dan perangkat otomasi lokal.',
   about:
-    'Mahasiswa Sistem Informasi yang banyak mengerjakan sistem operasional nyata — mulai dari POS berbasis FEFO & EOQ, CMS perusahaan, tampilan TV lobby hotel, hingga alat otomasi lokal.',
+    'Mahasiswa Sistem Informasi di Makassar yang banyak mengerjakan sistem operasional nyata — mulai dari POS berbasis FEFO & EOQ, CMS perusahaan, tampilan TV lobby hotel, hingga alat otomasi lokal.',
   email: 'muhammadyusufjulian@gmail.com',
   githubUrl: 'https://github.com/yusjul',
   linkedinUrl: 'https://linkedin.com/in/yusjul',
@@ -44,7 +49,14 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
   'Media & Kreatif',
 ];
 
-export const PROJECTS: ProjectItem[] = [
+export const EDITABLE_CATEGORIES: ProjectCategoryValue[] = [
+  'Sistem & POS',
+  'Hospitality & Web',
+  'Produktivitas & AI',
+  'Media & Kreatif',
+];
+
+export const DEFAULT_PROJECTS: ProjectItem[] = [
   {
     id: 'undangka-studio',
     title: 'Undangka Studio',
@@ -59,6 +71,7 @@ export const PROJECTS: ProjectItem[] = [
       'Pengatur waktu mulai musik, RSVP buku tamu real-time, dan e-amplop',
       'Generator nama tamu otomatis + Edge Caching untuk akses trafik tinggi',
     ],
+    visible: true,
   },
   {
     id: 'nuggetstock-fefo',
@@ -74,6 +87,7 @@ export const PROJECTS: ProjectItem[] = [
       'Isolasi batch kedaluwarsa, void transaksi dengan rollback stok, dan log audit',
       'Kasir POS cepat, ekspor Excel, RBAC Admin/Kasir, serta mode gelap & terang',
     ],
+    visible: true,
   },
   {
     id: 'aerotel-banquet',
@@ -89,6 +103,7 @@ export const PROJECTS: ProjectItem[] = [
       '6 tema tampilan hotel serta kompatibel Android TV / WebView lawas',
       'Login sekali pakai dengan cookie bertanda tangan HMAC SHA-256',
     ],
+    visible: true,
   },
   {
     id: 'dnd-manajemen',
@@ -104,6 +119,7 @@ export const PROJECTS: ProjectItem[] = [
       'Panel CMS lengkap (teks, media massal, pemilih 100 ikon layanan, portofolio)',
       'Live Auto-Sync perubahan CMS ke halaman publik & formulir email HTML',
     ],
+    visible: true,
   },
   {
     id: 'gudangkita-wms',
@@ -119,6 +135,7 @@ export const PROJECTS: ProjectItem[] = [
       'Manajemen master produk, pemasok, laporan, serta pemilih cabang gudang',
       'Tema Terang, Gelap, dan ikuti sistem berbasis token Material Design 3',
     ],
+    visible: true,
   },
   {
     id: 'smart-ai-form-assistant',
@@ -134,6 +151,7 @@ export const PROJECTS: ProjectItem[] = [
       'Pratinjau dengan Edit, Regenerate, Verify, Bulk Fill, dan wajib persetujuan sebelum submit',
       'Log proses real-time via Server-Sent Events & penyimpanan API key di sisi server',
     ],
+    visible: true,
   },
   {
     id: 'lapor-it-hotel',
@@ -149,6 +167,7 @@ export const PROJECTS: ProjectItem[] = [
       'WhatsApp QR Gateway otomatis + rekap laporan harian terjadwal',
       'Dukungan PWA offline fallback, rate-limit login, dan cetak laporan',
     ],
+    visible: true,
   },
   {
     id: 'toolsuf',
@@ -164,6 +183,7 @@ export const PROJECTS: ProjectItem[] = [
       'Password Generator, QR Code Master, Web Monitor, dan AI Workflow Assistant',
       'Dukungan mode terang/gelap, panel admin, dan instalasi PWA',
     ],
+    visible: true,
   },
   {
     id: 'futurestack-workspace',
@@ -179,6 +199,7 @@ export const PROJECTS: ProjectItem[] = [
       'Asisten AI Gemini dengan Action Parser untuk perintah cepat',
       'Validasi Zod, sanitasi DOMPurify, dwi-bahasa ID/EN, dan PWA',
     ],
+    visible: true,
   },
   {
     id: 'portal-hotspot-hotel',
@@ -194,6 +215,7 @@ export const PROJECTS: ProjectItem[] = [
       'Halaman detail promo, kontak Front Desk cepat, dan pemilih bahasa',
       'Panel manajemen konten promosi berbasis PHP MVC',
     ],
+    visible: true,
   },
   {
     id: 'depot-galon-eoq',
@@ -209,6 +231,7 @@ export const PROJECTS: ProjectItem[] = [
       'Restok supplier dengan surat jalan, stock adjustment, dan mutasi stok',
       'RBAC Admin & Kasir, password bcrypt, CSRF token, dan PDO prepared statements',
     ],
+    visible: true,
   },
   {
     id: 'spinwell-qr-undian',
@@ -224,6 +247,7 @@ export const PROJECTS: ProjectItem[] = [
       'Layar panggung roda 3D dengan efek audio, kembang api, dan kartu pemenang',
       'Pencegahan otomatis agar pemenang tidak terundi ulang',
     ],
+    visible: true,
   },
   {
     id: 'toko-wijaya-pos',
@@ -239,6 +263,7 @@ export const PROJECTS: ProjectItem[] = [
       'CRUD produk, kategori, upload gambar, data pelanggan, dan matriks prioritas',
       'Laporan riwayat transaksi lengkap per kasir dengan proteksi sesi & CSRF',
     ],
+    visible: true,
   },
   {
     id: 'streamx-worlcup',
@@ -254,6 +279,7 @@ export const PROJECTS: ProjectItem[] = [
       'Kategori Live TV, Panduan Siaran, Film, Olahraga, Favorit, dan Riwayat',
       'Pencarian & filter channel cepat dengan tampilan media center gelap',
     ],
+    visible: true,
   },
   {
     id: 'autosort-downloads',
@@ -269,6 +295,7 @@ export const PROJECTS: ProjectItem[] = [
       'Dashboard grafik 7 hari Matplotlib, log riwayat, pencarian, dan Restore 1-klik',
       'Notifikasi toast Windows dan opsi auto-start saat booting',
     ],
+    visible: true,
   },
   {
     id: 'design-studio-manis',
@@ -283,20 +310,22 @@ export const PROJECTS: ProjectItem[] = [
       'Animasi transisi bagian menggunakan Framer Motion',
       'Komponen modular: Hero, Showcase, About, Experience, dan Contact',
     ],
+    visible: true,
   },
   {
     id: 'portopolio-personal',
     title: 'Portopolio Personal',
-    subtitle: 'Website Portofolio',
+    subtitle: 'Website Portofolio & CMS',
     category: 'Media & Kreatif',
-    summary: 'Website portofolio personal dengan mode gelap/terang dan galeri tangkapan layar proyek.',
+    summary: 'Website portofolio personal bergaya editorial lengkap dengan CMS admin untuk kelola proyek.',
     image: '/thumbnails/portopolio.webp',
-    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'Framer Motion'],
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'Vercel Blob'],
     features: [
-      'Mode gelap & terang tanpa kedip dengan penyimpanan preferensi lokal',
-      'Galeri tangkapan layar proyek WebP, filter kategori, dan modal perbesar gambar',
-      'Header keamanan HTTP lengkap (CSP, HSTS, X-Frame-Options)',
+      'Desain editorial kertas hangat dengan dukungan mode terang & gelap',
+      'Galeri tangkapan layar WebP dengan mode tampilan Grid & Daftar',
+      'CMS Admin /admin untuk tampilkan, sembunyikan, urutkan, edit, tambah, dan hapus proyek',
     ],
+    visible: true,
   },
 ];
 

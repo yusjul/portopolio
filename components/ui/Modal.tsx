@@ -57,26 +57,28 @@ export const Modal: React.FC<ModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label={title}
-      className="fixed inset-0 z-[200] flex items-center justify-center p-4 sm:p-6"
+      className="fixed inset-0 z-[200] flex items-center justify-center p-3 sm:p-6"
     >
       <div
         onClick={handleClose}
-        className="absolute inset-0 bg-black/70 backdrop-blur-xs"
+        className="absolute inset-0 bg-black/65 backdrop-blur-[2px]"
       />
 
       <div
         className={`relative z-10 w-full ${
           zoomed ? 'max-w-6xl' : 'max-w-3xl'
-        } max-h-[90vh] overflow-y-auto rounded-2xl border border-hairline-strong bg-canvas shadow-2xl transition-[max-width] duration-200`}
+        } max-h-[90vh] overflow-y-auto border border-rule-strong bg-sheet shadow-2xl transition-[max-width] duration-200`}
       >
-        <div className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-hairline bg-canvas/95 px-5 sm:px-6 py-4 backdrop-blur-md">
+        <div className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-rule bg-sheet/95 px-5 sm:px-6 py-4 backdrop-blur-sm">
           <div className="min-w-0">
-            <h3 className="truncate font-display text-base sm:text-lg font-semibold text-ink">
+            {subtitle && (
+              <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-terracotta">
+                {subtitle}
+              </span>
+            )}
+            <h3 className="truncate font-serif text-xl sm:text-2xl font-normal text-ink">
               {title}
             </h3>
-            {subtitle && (
-              <span className="block text-xs text-ink-muted">{subtitle}</span>
-            )}
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
@@ -84,7 +86,7 @@ export const Modal: React.FC<ModalProps> = ({
               <button
                 type="button"
                 onClick={() => setZoomed((z) => !z)}
-                className="hidden sm:inline-flex h-8 items-center gap-1.5 rounded-lg border border-hairline px-2.5 text-xs text-ink-secondary hover:border-hairline-strong hover:text-ink transition-colors cursor-pointer"
+                className="hidden sm:inline-flex h-8 items-center gap-1.5 border border-rule px-2.5 font-mono text-[11px] uppercase tracking-wider text-ink-secondary hover:border-rule-strong hover:text-ink transition-colors cursor-pointer"
               >
                 {zoomed ? (
                   <>
@@ -104,21 +106,21 @@ export const Modal: React.FC<ModalProps> = ({
               type="button"
               onClick={handleClose}
               aria-label="Tutup"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-hairline text-ink-secondary hover:border-hairline-strong hover:text-ink transition-colors cursor-pointer"
+              className="flex h-8 w-8 items-center justify-center border border-rule text-ink-secondary hover:border-rule-strong hover:text-ink transition-colors cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
         </div>
 
-        <div className="p-5 sm:p-6 space-y-6">
+        <div className="p-5 sm:p-7 space-y-6">
           {image && (
-            <div className="overflow-hidden rounded-xl border border-hairline bg-surface-elevated">
+            <div className="border border-rule bg-mat p-2 sm:p-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={image}
                 alt={`Tangkapan layar ${title}`}
-                className="w-full h-auto max-h-[65vh] object-contain bg-surface-elevated"
+                className="w-full h-auto max-h-[64vh] object-contain border border-rule/80 bg-sheet"
               />
             </div>
           )}
@@ -126,15 +128,15 @@ export const Modal: React.FC<ModalProps> = ({
           <div>{children}</div>
 
           {techStack && techStack.length > 0 && (
-            <div className="space-y-2 pt-4 border-t border-hairline">
-              <span className="block font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+            <div className="space-y-2.5 pt-2">
+              <span className="block font-mono text-[11px] uppercase tracking-[0.15em] text-ink-muted">
                 Teknologi
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {techStack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-md bg-surface-elevated px-2.5 py-1 font-mono text-xs text-ink-secondary"
+                    className="border border-rule bg-mat px-2.5 py-1 font-mono text-xs text-ink-secondary"
                   >
                     {tech}
                   </span>
