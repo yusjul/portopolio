@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState } from 'react';
 import Link from 'next/link';
@@ -84,12 +84,12 @@ export function ContactSection() {
         <div className="border-t border-rule pt-6 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] text-ink-muted">
           <span>© 2026 {PROFILE.fullName}</span>
           <div className="flex items-center gap-5">
-            <Link
-              href="/bio"
+            <a
+              href="https://yusjul.xyz"
               className="hover:text-ink transition-colors"
             >
               Link Bio
-            </Link>
+            </a>
             <Link
               href="/admin"
               className="hover:text-ink transition-colors"

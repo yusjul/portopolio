@@ -21,7 +21,12 @@ export async function GET(request: Request) {
 
   return NextResponse.json(
     { projects: projects.filter((p) => p.visible !== false) },
-    { headers: { 'Cache-Control': 'no-store' } }
+    {
+      headers: {
+        'Cache-Control': 'no-store',
+        'Access-Control-Allow-Origin': 'https://yusjul.xyz',
+      },
+    }
   );
 }
 
