@@ -23,6 +23,7 @@ import {
   type ProjectItem,
 } from '@/data/portfolio';
 import ThemeToggle from './ThemeToggle';
+import { AiLearningPanel } from './AiLearningPanel';
 
 interface AdminCmsClientProps {
   initialAuthenticated: boolean;
@@ -85,6 +86,7 @@ export function AdminCmsClient({
   const [authLoading, setAuthLoading] = useState(false);
 
   const [projects, setProjects] = useState<ProjectItem[]>(initialProjects);
+  const [activeTab, setActiveTab] = useState<'projects' | 'ai'>('projects');
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
@@ -401,6 +403,30 @@ export function AdminCmsClient({
             <span className="font-mono text-xs uppercase tracking-[0.16em] text-ink font-medium">
               CMS Portofolio
             </span>
+            <div className="inline-flex border border-rule bg-sheet p-0.5 font-mono text-[11px] uppercase tracking-[0.1em]">
+              <button
+                type="button"
+                onClick={() => setActiveTab('projects')}
+                className={`px-2.5 py-1 transition-colors cursor-pointer ${
+                  activeTab === 'projects'
+                    ? 'bg-ink text-paper'
+                    : 'text-ink-muted hover:text-ink'
+                }`}
+              >
+                Proyek
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('ai')}
+                className={`px-2.5 py-1 transition-colors cursor-pointer ${
+                  activeTab === 'ai'
+                    ? 'bg-ink text-paper'
+                    : 'text-ink-muted hover:text-ink'
+                }`}
+              >
+                AI Learning
+              </button>
+            </div>
             {saving && (
               <span className="font-mono text-[10px] uppercase tracking-wider text-signal">
                 Menyimpan...
@@ -431,6 +457,10 @@ export function AdminCmsClient({
       </header>
 
       <main className="mx-auto max-w-6xl px-5 sm:px-8 pt-8 space-y-8">
+        {activeTab === 'ai' ? (
+          <AiLearningPanel />
+        ) : (
+          <>
         {/* Header + Primary Actions */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 border-b border-rule pb-6">
           <div className="space-y-1.5">
@@ -627,6 +657,8 @@ export function AdminCmsClient({
               );
             })}
           </div>
+        )}
+          </>
         )}
       </main>
 

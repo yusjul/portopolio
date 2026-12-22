@@ -1,6 +1,11 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import templatesData from "@/data/yusjul-ai-templates.json";
 import { getProjects } from "@/lib/cms";
+import {
+  appendAiChatLog,
+  detectNeedsReview,
+  getAiKnowledge,
+} from "@/lib/ai-learning";
 import {
   buildYusjulSystemPrompt,
   generateLlmReply,
@@ -160,7 +165,10 @@ export async function POST(request: Request) {
     );
 
     if (hasLlmKey) {
-      const cmsProjects = await getProjects();
+      const [cmsProjects, knowledge] = await Promise.all([
+        getProjects(),
+        getAiKnowledge(),
+      ]);
       const visibleProjects: ProjectContextItem[] = cmsProjects
         .filter((p) => p.visible !== false)
         .map((p) => ({
@@ -173,7 +181,8 @@ export async function POST(request: Request) {
 
       const systemPrompt = buildYusjulSystemPrompt(
         visibleProjects,
-        "arsip portofolio Yusjul (porto.yusjul.xyz)"
+        "arsip portofolio Yusjul (porto.yusjul.xyz)",
+        knowledge
       );
 
       const llm = await generateLlmReply({
@@ -183,6 +192,21 @@ export async function POST(request: Request) {
       });
 
       if (llm) {
+        const questionForLog = safeMessage || rawIntentId || "";
+        after(async () => {
+          try {
+            await appendAiChatLog({
+              source: "porto.yusjul.xyz",
+              question: questionForLog,
+              reply: llm.reply,
+              provider: llm.provider,
+              needsReview: detectNeedsReview(llm.reply, matched.intentId),
+            });
+          } catch {
+            // Non-fatal background log error
+          }
+        });
+
         return NextResponse.json(
           {
             intentId: matched.intentId,
@@ -195,6 +219,21 @@ export async function POST(request: Request) {
         );
       }
     }
+
+    const questionForLog = safeMessage || rawIntentId || "";
+    after(async () => {
+      try {
+        await appendAiChatLog({
+          source: "porto.yusjul.xyz",
+          question: questionForLog,
+          reply: matched.reply,
+          provider: "template",
+          needsReview: detectNeedsReview(matched.reply, matched.intentId),
+        });
+      } catch {
+        // Non-fatal background log error
+      }
+    });
 
     return NextResponse.json(
       {

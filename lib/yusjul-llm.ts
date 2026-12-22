@@ -14,6 +14,11 @@ export interface ProjectContextItem {
   stack?: string[];
 }
 
+export interface KnowledgeContextItem {
+  question: string;
+  answer: string;
+}
+
 export interface LlmResult {
   reply: string;
   provider: "gemini" | "nvidia";
@@ -48,7 +53,8 @@ Assistant: Sama-sama! Chat ki lagi kalau ada perlu.`;
 
 export function buildYusjulSystemPrompt(
   projects: ProjectContextItem[],
-  siteLabel: string
+  siteLabel: string,
+  knowledge: KnowledgeContextItem[] = []
 ): string {
   const projectLines =
     projects.length > 0
@@ -65,6 +71,17 @@ export function buildYusjulSystemPrompt(
           })
           .join("\n")
       : "Belum ada proyek yang tampil.";
+
+  const knowledgeBlock =
+    knowledge.length > 0
+      ? [
+          "",
+          "PENGETAHUAN TAMBAHAN RESMI (DISETUJUI ADMIN — PRIORITASKAN JIKA RELEVAN):",
+          ...knowledge
+            .slice(0, 80)
+            .map((k, idx) => `${idx + 1}. Q: ${k.question}\n   A: ${k.answer}`),
+        ]
+      : [];
 
   return [
     `Kamu adalah Yusjul AI, asisten virtual yang ramah di web ${siteLabel}.`,
@@ -95,6 +112,7 @@ export function buildYusjulSystemPrompt(
     "",
     `DAFTAR PROYEK AKTIF DI ARSIP CMS (${projects.length} PROYEK):`,
     projectLines,
+    ...knowledgeBlock,
     "",
     FEW_SHOT_STYLE,
   ].join("\n");
