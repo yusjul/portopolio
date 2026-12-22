@@ -117,16 +117,24 @@ export function YusjulAiAssistant({
       text: trimmed,
     };
 
+    const history = messages
+      .filter((m) => m.id !== "welcome")
+      .slice(-8)
+      .map((m) => ({ role: m.role, text: m.text }));
+
     setMessages((prev) => [...prev, userMsg]);
     setInput("");
     setIsTyping(true);
 
     try {
-      const response = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: trimmed, intentId }),
-      });
+      const [response] = await Promise.all([
+        fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: trimmed, intentId, history }),
+        }),
+        new Promise((resolve) => setTimeout(resolve, 1300)),
+      ]);
 
       if (!response.ok) {
         throw new Error("Chat request failed");
@@ -137,12 +145,6 @@ export function YusjulAiAssistant({
         actions?: ChatAction[];
         suggestions?: string[];
       };
-
-      const targetDelayMs = Math.min(
-        2400,
-        Math.max(1500, 1150 + data.reply.length * 4)
-      );
-      await new Promise((resolve) => setTimeout(resolve, targetDelayMs));
 
       setMessages((prev) => [
         ...prev,

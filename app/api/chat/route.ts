@@ -1,5 +1,12 @@
 import { NextResponse } from "next/server";
 import templatesData from "@/data/yusjul-ai-templates.json";
+import { getProjects } from "@/lib/cms";
+import {
+  buildYusjulSystemPrompt,
+  generateLlmReply,
+  type ChatHistoryMessage,
+  type ProjectContextItem,
+} from "@/lib/yusjul-llm";
 
 export interface ChatAction {
   label: string;
@@ -107,11 +114,30 @@ function matchTemplate(message: string, intentId?: string) {
   };
 }
 
+function sanitizeHistory(raw: unknown): ChatHistoryMessage[] {
+  if (!Array.isArray(raw)) return [];
+  const clean: ChatHistoryMessage[] = [];
+  for (const item of raw.slice(-8)) {
+    if (!item || typeof item !== "object") continue;
+    const role = (item as { role?: unknown }).role;
+    const text = (item as { text?: unknown }).text;
+    if (
+      (role === "user" || role === "assistant") &&
+      typeof text === "string" &&
+      text.trim().length > 0
+    ) {
+      clean.push({ role, text: text.trim().slice(0, 600) });
+    }
+  }
+  return clean;
+}
+
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as {
       message?: unknown;
       intentId?: unknown;
+      history?: unknown;
     };
 
     const rawMessage = typeof body.message === "string" ? body.message.trim() : "";
@@ -126,14 +152,62 @@ export async function POST(request: Request) {
     }
 
     const safeMessage = rawMessage.slice(0, 400);
-    const result = matchTemplate(safeMessage, rawIntentId);
+    const history = sanitizeHistory(body.history);
+    const matched = matchTemplate(safeMessage, rawIntentId);
 
-    return NextResponse.json(result, {
-      status: 200,
-      headers: {
-        "Cache-Control": "no-store",
+    const hasLlmKey = Boolean(
+      process.env.GEMINI_API_KEY?.trim() || process.env.NVIDIA_API_KEY?.trim()
+    );
+
+    if (hasLlmKey) {
+      const cmsProjects = await getProjects();
+      const visibleProjects: ProjectContextItem[] = cmsProjects
+        .filter((p) => p.visible !== false)
+        .map((p) => ({
+          title: p.title,
+          subtitle: p.subtitle,
+          category: p.category,
+          summary: p.summary,
+          stack: p.stack,
+        }));
+
+      const systemPrompt = buildYusjulSystemPrompt(
+        visibleProjects,
+        "arsip portofolio Yusjul (porto.yusjul.xyz)"
+      );
+
+      const llm = await generateLlmReply({
+        systemPrompt,
+        history,
+        message: safeMessage || rawIntentId || "",
+      });
+
+      if (llm) {
+        return NextResponse.json(
+          {
+            intentId: matched.intentId,
+            reply: llm.reply,
+            actions: matched.intentId === "fallback" ? [] : matched.actions,
+            suggestions: matched.suggestions,
+            provider: llm.provider,
+          },
+          { status: 200, headers: { "Cache-Control": "no-store" } }
+        );
+      }
+    }
+
+    return NextResponse.json(
+      {
+        ...matched,
+        provider: "template",
       },
-    });
+      {
+        status: 200,
+        headers: {
+          "Cache-Control": "no-store",
+        },
+      }
+    );
   } catch {
     return NextResponse.json(
       { error: "Permintaan tidak valid." },
