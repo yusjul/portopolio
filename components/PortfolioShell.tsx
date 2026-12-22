@@ -1,19 +1,21 @@
 "use client";
 
-import React, { useEffect, useState } from 'react';
-import { NAV_ITEMS, type ProjectItem } from '@/data/portfolio';
-import Navbar from '@/components/Navbar';
-import HeroSection from '@/components/HeroSection';
-import ProjectsSection from '@/components/ProjectsSection';
-import AboutSection from '@/components/AboutSection';
-import ContactSection from '@/components/ContactSection';
+import React, { useEffect, useState } from "react";
+import { NAV_ITEMS, type ProjectItem } from "@/data/portfolio";
+import Navbar from "@/components/Navbar";
+import HeroSection from "@/components/HeroSection";
+import ProjectsSection from "@/components/ProjectsSection";
+import AboutSection from "@/components/AboutSection";
+import ContactSection from "@/components/ContactSection";
+import { YusjulAiAssistant } from "@/components/YusjulAiAssistant";
 
 interface PortfolioShellProps {
   projects: ProjectItem[];
 }
 
 export function PortfolioShell({ projects }: PortfolioShellProps) {
-  const [activeSection, setActiveSection] = useState<string>('karya');
+  const [activeSection, setActiveSection] = useState<string>("karya");
+  const [aiOpen, setAiOpen] = useState(false);
 
   useEffect(() => {
     const sectionIds = NAV_ITEMS.map((item) => item.id);
@@ -34,7 +36,7 @@ export function PortfolioShell({ projects }: PortfolioShellProps) {
         }
       },
       {
-        rootMargin: '-20% 0px -55% 0px',
+        rootMargin: "-20% 0px -55% 0px",
         threshold: [0.1, 0.25, 0.5],
       }
     );
@@ -44,16 +46,21 @@ export function PortfolioShell({ projects }: PortfolioShellProps) {
   }, []);
 
   return (
-    <div className="grain min-h-screen bg-paper text-ink relative">
-      <div className="relative z-10">
-        <Navbar activeSection={activeSection} />
-        <main>
-          <HeroSection />
-          <ProjectsSection projects={projects} />
-          <AboutSection />
-        </main>
-        <ContactSection />
-      </div>
+    <div className="relative min-h-dvh flex flex-col">
+      <Navbar activeSection={activeSection} />
+      <main className="flex-1">
+        <HeroSection
+          projectsCount={projects.length}
+          onOpenAi={() => setAiOpen(true)}
+        />
+        <ProjectsSection projects={projects} />
+        <AboutSection
+          projectsCount={projects.length}
+          onOpenAi={() => setAiOpen(true)}
+        />
+      </main>
+      <ContactSection />
+      <YusjulAiAssistant isOpen={aiOpen} onOpenChange={setAiOpen} />
     </div>
   );
 }

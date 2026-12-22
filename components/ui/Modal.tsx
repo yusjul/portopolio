@@ -1,7 +1,7 @@
-﻿"use client";
+"use client";
 
-import React, { useEffect, useState } from 'react';
-import { Maximize2, Minimize2, X } from 'lucide-react';
+import React, { useEffect, useState } from "react";
+import { Maximize2, Minimize2, X } from "lucide-react";
 
 interface ModalProps {
   isOpen: boolean;
@@ -28,20 +28,20 @@ export const Modal: React.FC<ModalProps> = ({
     if (!isOpen) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === "Escape") {
         if (zoomed) setZoomed(false);
         else onClose();
       }
     };
 
-    document.body.style.overflow = 'hidden';
-    document.body.classList.add('modal-open');
-    window.addEventListener('keydown', handleKeyDown);
+    document.body.style.overflow = "hidden";
+    document.body.classList.add("modal-open");
+    window.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      document.body.style.overflow = '';
-      document.body.classList.remove('modal-open');
-      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = "";
+      document.body.classList.remove("modal-open");
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen, onClose, zoomed]);
 
@@ -61,22 +61,22 @@ export const Modal: React.FC<ModalProps> = ({
     >
       <div
         onClick={handleClose}
-        className="absolute inset-0 bg-black/65 backdrop-blur-[2px]"
+        className="absolute inset-0 bg-slate-950/65 backdrop-blur-md"
       />
 
       <div
-        className={`relative z-10 w-full ${
-          zoomed ? 'max-w-6xl' : 'max-w-3xl'
-        } max-h-[90vh] overflow-y-auto border border-rule-strong bg-sheet shadow-2xl transition-[max-width] duration-200`}
+        className={`glass-modal relative z-10 w-full ${
+          zoomed ? "max-w-5xl" : "max-w-3xl"
+        } max-h-[90vh] overflow-y-auto rounded-[24px] transition-[max-width] duration-300 no-scrollbar`}
       >
-        <div className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-rule bg-sheet/95 px-5 sm:px-6 py-4 backdrop-blur-sm">
+        <div className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-blue-500/14 bg-white/80 px-5 sm:px-6 py-4 backdrop-blur-xl dark:border-blue-200/[0.1] dark:bg-[#091224]/85">
           <div className="min-w-0">
             {subtitle && (
-              <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-signal">
+              <span className="block font-mono text-[10.5px] uppercase tracking-[0.14em] text-blue-600 dark:text-blue-300">
                 {subtitle}
               </span>
             )}
-            <h3 className="truncate font-serif text-xl sm:text-2xl font-normal text-ink">
+            <h3 className="truncate font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] text-ink">
               {title}
             </h3>
           </div>
@@ -86,16 +86,16 @@ export const Modal: React.FC<ModalProps> = ({
               <button
                 type="button"
                 onClick={() => setZoomed((z) => !z)}
-                className="hidden sm:inline-flex h-8 items-center gap-1.5 border border-rule px-2.5 font-mono text-[11px] uppercase tracking-wider text-ink-secondary hover:border-rule-strong hover:text-ink transition-colors cursor-pointer"
+                className="glass-chip hidden sm:inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium text-ink cursor-pointer"
               >
                 {zoomed ? (
                   <>
-                    <Minimize2 className="h-3.5 w-3.5" />
+                    <Minimize2 className="h-3.5 w-3.5 text-blue-600 dark:text-blue-300" />
                     <span>Normal</span>
                   </>
                 ) : (
                   <>
-                    <Maximize2 className="h-3.5 w-3.5" />
+                    <Maximize2 className="h-3.5 w-3.5 text-blue-600 dark:text-blue-300" />
                     <span>Perbesar</span>
                   </>
                 )}
@@ -106,21 +106,21 @@ export const Modal: React.FC<ModalProps> = ({
               type="button"
               onClick={handleClose}
               aria-label="Tutup"
-              className="flex h-8 w-8 items-center justify-center border border-rule text-ink-secondary hover:border-rule-strong hover:text-ink transition-colors cursor-pointer"
+              className="glass-chip inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-600 hover:text-ink dark:text-slate-300 dark:hover:text-white cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
         </div>
 
-        <div className="p-5 sm:p-7 space-y-6">
+        <div className="relative z-10 p-5 sm:p-7 space-y-6">
           {image && (
-            <div className="border border-rule bg-mat p-2 sm:p-3">
+            <div className="overflow-hidden rounded-2xl border border-blue-500/15 bg-slate-200/50 p-2 sm:p-2.5 dark:border-blue-200/[0.12] dark:bg-[#060c19]/80">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={image}
                 alt={`Tangkapan layar ${title}`}
-                className="w-full h-auto max-h-[64vh] object-contain border border-rule/80 bg-sheet"
+                className="w-full h-auto max-h-[62vh] rounded-xl object-contain"
               />
             </div>
           )}
@@ -128,15 +128,15 @@ export const Modal: React.FC<ModalProps> = ({
           <div>{children}</div>
 
           {techStack && techStack.length > 0 && (
-            <div className="space-y-2.5 pt-2">
-              <span className="block font-mono text-[11px] uppercase tracking-[0.15em] text-ink-muted">
-                Teknologi
+            <div className="space-y-2.5 pt-1">
+              <span className="block font-mono text-[11px] uppercase tracking-[0.15em] text-muted">
+                Teknologi Proyek
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {techStack.map((tech) => (
                   <span
                     key={tech}
-                    className="border border-rule bg-mat px-2.5 py-1 font-mono text-xs text-ink-secondary"
+                    className="glass-chip rounded-full px-3 py-1 font-mono text-[11.5px] text-ink"
                   >
                     {tech}
                   </span>

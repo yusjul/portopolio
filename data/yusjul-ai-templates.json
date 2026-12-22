@@ -1,0 +1,780 @@
+{
+  "assistantName": "Yusjul AI",
+  "statusText": "Online",
+  "greeting": "Halo, saya Yusjul AI!\nAsisten arsip portofolio Yusjul. Ada yang bisa saya bantu hari ini?",
+  "placeholder": "Tanya apa saja ke Yusjul AI...",
+  "footerNote": "Powered by Yusjul AI",
+  "quickActions": [
+    {
+      "id": "qa-projects",
+      "label": "Lihat Karya",
+      "icon": "folder",
+      "intentId": "projects"
+    },
+    {
+      "id": "qa-about",
+      "label": "Tentang Yusjul",
+      "icon": "user",
+      "intentId": "about"
+    },
+    {
+      "id": "qa-contact",
+      "label": "Kontak",
+      "icon": "mail",
+      "intentId": "contact"
+    },
+    {
+      "id": "qa-help",
+      "label": "Bantuan",
+      "icon": "help",
+      "intentId": "help"
+    }
+  ],
+  "intents": [
+    {
+      "id": "projects",
+      "priority": 1.3,
+      "keywords": [
+        "project",
+        "proyek",
+        "karya",
+        "arsip",
+        "portfolio",
+        "portofolio",
+        "buat apa",
+        "hasil kerja",
+        "demo",
+        "showcase",
+        "work",
+        "aplikasi",
+        "lihat karya"
+      ],
+      "reply": "Arsip portofolio Yusjul memuat 17+ proyek web modern, sistem operasional, hospitality, dan otomasi AI — di antaranya:\n\n• Undangka Studio — Platform undangan digital & CMS\n• NuggetStock — POS & Inventaris metode FEFO\n• Aerotel Smile Signage — TV Lobby & Banquet Display\n• GudangKita WMS & Depot Galon EOQ — Sistem gudang & inventaris\n• Lapor IT Hotel & Portal Hotspot Hotel — Sistem operasional hotel\n• Smart AI Form Assistant, ToolSuf, Futurestack, Spinwell, StreamX, dan AutoSort.\n\nAnda bisa klik kartu mana saja di bagian Arsip Karya untuk membuka detail fitur dan tangkapan layar penuh!",
+      "actions": [
+        { "label": "Buka Arsip Karya", "href": "#karya", "type": "scroll" }
+      ],
+      "suggestions": ["Undangka Studio", "NuggetStock", "Lapor IT Hotel", "ToolSuf"]
+    },
+    {
+      "id": "undangka",
+      "priority": 2.3,
+      "keywords": [
+        "undangka",
+        "undangka studio",
+        "undangan",
+        "undangan digital",
+        "nikah",
+        "pernikahan",
+        "wedding"
+      ],
+      "reply": "Undangka Studio (undangka.my.id) adalah platform undangan digital & CMS visual buatan Yusjul.\n\nFitur utamanya meliputi 8 tema adat & modern dengan cover video, panel CMS visual untuk edit klien/acara/galeri/audio MP3, RSVP buku tamu real-time, e-amplop, serta generator tautan tamu otomatis.",
+      "actions": [
+        { "label": "Kunjungi undangka.my.id", "href": "https://undangka.my.id", "type": "external" },
+        { "label": "Lihat di Arsip", "href": "#karya", "type": "scroll" }
+      ],
+      "suggestions": ["NuggetStock", "Aerotel Signage", "Layanan"]
+    },
+    {
+      "id": "nuggetstock",
+      "priority": 2.3,
+      "keywords": [
+        "nuggetstock",
+        "nugget",
+        "fefo",
+        "pos",
+        "kasir",
+        "inventaris",
+        "stok",
+        "kadaluarsa",
+        "expired",
+        "frozen food"
+      ],
+      "reply": "NuggetStock adalah sistem POS & inventaris berbasis batch dengan metode FEFO (First Expired, First Out).\n\nMenggunakan Pessimistic Locking untuk mencegah overselling, pemotongan stok otomatis dari batch kedaluwarsa terdekat, void transaksi dengan rollback stok, ekspor Excel, serta RBAC Admin/Kasir.",
+      "actions": [
+        { "label": "Lihat di Arsip", "href": "#karya", "type": "scroll" }
+      ],
+      "suggestions": ["Depot Galon EOQ", "GudangKita WMS", "Solusi UMKM"]
+    },
+    {
+      "id": "aerotel",
+      "priority": 2.3,
+      "keywords": [
+        "aerotel",
+        "signage",
+        "banquet",
+        "lobby",
+        "tv display",
+        "layar tv"
+      ],
+      "reply": "Aerotel Smile Signage adalah layar digital signage TV Lobby 1080p/4K untuk jadwal banquet dan promo hotel di Makassar — dilengkapi dual storage MySQL + JSON Cache agar tetap tampil instan meski database sedang maintenance, serta 6 tema hotel.",
+      "actions": [
+        { "label": "Lihat di Arsip", "href": "#karya", "type": "scroll" }
+      ],
+      "suggestions": ["Lapor IT Hotel", "Portal Hotspot Hotel", "Sistem Hospitality"]
+    },
+    {
+      "id": "gudangkita",
+      "priority": 2.3,
+      "keywords": [
+        "gudangkita",
+        "gudang",
+        "wms",
+        "warehouse",
+        "logistik",
+        "distribusi"
+      ],
+      "reply": "GudangKita WMS adalah dasbor pergudangan untuk memantau SKU aktif, valuasi inventaris, grafik mutasi 7 hari, modul Barang Masuk/Keluar, pemasok, hingga pemilih cabang gudang berbasis token Material Design 3.",
+      "actions": [
+        { "label": "Lihat di Arsip", "href": "#karya", "type": "scroll" }
+      ],
+      "suggestions": ["NuggetStock", "Depot Galon EOQ", "Layanan"]
+    },
+    {
+      "id": "dnd_manajemen",
+      "priority": 2.3,
+      "keywords": [
+        "dnd",
+        "dnd manajemen",
+        "company profile",
+        "profil perusahaan",
+        "rental mobil"
+      ],
+      "reply": "CV. DND Manajemen adalah website Company Profile & CMS lengkap untuk Event Organizer, Tour & Travel, dan rental mobil — dilengkapi hero video dinamis, katalog armada dengan booking WA, serta panel CMS auto-sync.",
+      "actions": [
+        { "label": "Lihat di Arsip", "href": "#karya", "type": "scroll" }
+      ],
+      "suggestions": ["Undangka Studio", "Layanan", "Alur Kerja"]
+    },
+    {
+      "id": "smart_ai_form",
+      "priority": 2.3,
+      "keywords": [
+        "smart ai",
+        "form assistant",
+        "google form",
+        "google forms",
+        "otomasi",
+        "automation"
+      ],
+      "reply": "Smart AI Form Assistant adalah bot lokal berbasis Node.js & Playwright untuk membaca 9 jenis pertanyaan Google Forms, menyusun draf jawaban sesuai profil aktif, dan menyediakan pratinjau/persetujuan sebelum submit dengan log SSE real-time.",
+      "actions": [
+        { "label": "Lihat di Arsip", "href": "#karya", "type": "scroll" }
+      ],
+      "suggestions": ["Integrasi AI", "Futurestack", "ToolSuf"]
+    },
+    {
+      "id": "lapor_it_hotel",
+      "priority": 2.4,
+      "keywords": [
+        "lapor it",
+        "smart lock",
+        "master key",
+        "baileys",
+        "kamar hotel"
+      ],
+      "reply": "Lapor IT Hotel adalah aplikasi PWA pelaporan gangguan smart lock kamar (Lantai 2–16) dan peminjaman kartu Master Key lintas departemen (IT, MOD, HK, FO, Eng), lengkap dengan WhatsApp QR Gateway otomatis dan rekap harian.",
+      "actions": [
+        { "label": "Lihat di Arsip", "href": "#karya", "type": "scroll" }
+      ],
+      "suggestions": ["Aerotel Signage", "Portal Hotspot Hotel", "Sistem Hospitality"]
+    },
+    {
+      "id": "toolsuf",
+      "priority": 2.4,
+      "keywords": [
+        "toolsuf",
+        "13 in 1",
+        "utilitas",
+        "pdf compressor",
+        "background remover",
+        "watermark"
+      ],
+      "reply": "ToolSuf adalah suite 13-in-1 web utilities ringan berfitur PWA — mencakup PDF Compressor, PDF to Docs, Image to PDF, Media Compressor, Background & Watermark Remover, Metadata Cleaner, QR Code Master, hingga Password Generator.",
+      "actions": [
+        { "label": "Lihat di Arsip", "href": "#karya", "type": "scroll" }
+      ],
+      "suggestions": ["Futurestack", "AutoSort Downloads", "Lihat Karya"]
+    },
+    {
+      "id": "futurestack",
+      "priority": 2.4,
+      "keywords": [
+        "futurestack",
+        "labsyusjul",
+        "kanban",
+        "workspace",
+        "offline first"
+      ],
+      "reply": "LabsYusJuL Futurestack adalah workspace produktivitas offline-first (React 19, Supabase + IndexedDB) yang menggabungkan dashboard analitik, papan Kanban, catatan, dan asisten AI dengan Action Parser.",
+      "actions": [
+        { "label": "Lihat di Arsip", "href": "#karya", "type": "scroll" }
+      ],
+      "suggestions": ["Smart AI Form", "ToolSuf", "Integrasi AI"]
+    },
+    {
+      "id": "portal_hotspot",
+      "priority": 2.4,
+      "keywords": [
+        "hotspot",
+        "mikrotik",
+        "captive portal",
+        "wifi hotel",
+        "wifi tamu"
+      ],
+      "reply": "Portal Hotspot Hotel adalah captive portal WiFi tamu berbasis MikroTik RouterOS (PAP & CHAP MD5) yang langsung mengarahkan tamu ke katalog promo kamar, restoran, spa, dan kontak Front Desk hotel.",
+      "actions": [
+        { "label": "Lihat di Arsip", "href": "#karya", "type": "scroll" }
+      ],
+      "suggestions": ["Aerotel Signage", "Lapor IT Hotel", "Sistem Hospitality"]
+    },
+    {
+      "id": "depot_eoq",
+      "priority": 2.4,
+      "keywords": [
+        "depot",
+        "galon",
+        "eoq",
+        "reorder point",
+        "toko kue",
+        "wijaya"
+      ],
+      "reply": "Di kategori Sistem & POS, Yusjul juga membangun Depot Galon EOQ (perhitungan otomatis Economic Order Quantity, TIC, & Reorder Point) serta sistem POS & Admin Panel Toko Kue Wijaya dengan transaksi database atomik.",
+      "actions": [
+        { "label": "Lihat di Arsip", "href": "#karya", "type": "scroll" }
+      ],
+      "suggestions": ["NuggetStock", "GudangKita WMS", "Solusi UMKM"]
+    },
+    {
+      "id": "spinwell",
+      "priority": 2.4,
+      "keywords": [
+        "spinwell",
+        "undian",
+        "roda 3d",
+        "doorprize",
+        "qr registrasi"
+      ],
+      "reply": "Spinwell adalah sistem registrasi peserta acara lewat scan QR di jaringan WiFi lokal (LAN) tanpa internet, dipadukan layar panggung roda undian 3D beranimasi kembang api dan proteksi pemenang ganda.",
+      "actions": [
+        { "label": "Lihat di Arsip", "href": "#karya", "type": "scroll" }
+      ],
+      "suggestions": ["Undangka Studio", "Sistem Hospitality", "Lihat Karya"]
+    },
+    {
+      "id": "streamx_autosort",
+      "priority": 2.4,
+      "keywords": [
+        "streamx",
+        "iptv",
+        "hls",
+        "jellyfin",
+        "autosort",
+        "downloads",
+        "desktop python"
+      ],
+      "reply": "Di luar aplikasi web bisnis, Yusjul juga membuat StreamX (platform web IPTV streaming berbasis HLS.js dengan MiniPlayer & dukungan Jellyfin/Threadfin) dan AutoSort Downloads (aplikasi desktop Python untuk pengarsipan folder Downloads otomatis dengan Restore 1-klik).",
+      "actions": [
+        { "label": "Lihat di Arsip", "href": "#karya", "type": "scroll" }
+      ],
+      "suggestions": ["ToolSuf", "Futurestack", "Lihat Karya"]
+    },
+    {
+      "id": "about",
+      "priority": 1.1,
+      "keywords": [
+        "tentang",
+        "siapa",
+        "profil",
+        "about",
+        "bio",
+        "latar belakang",
+        "yusuf",
+        "julian",
+        "yusjul",
+        "developer",
+        "tentang yusjul"
+      ],
+      "reply": "Yusjul (@yusjul) adalah pengembang web & mahasiswa Sistem Informasi asal Makassar, Indonesia.\n\nIa berfokus membangun sistem operasional nyata — mulai dari POS berbasis FEFO & EOQ, CMS perusahaan, digital signage TV hotel, hingga integrasi AI dan otomasi lokal dengan antarmuka modern yang rapi.",
+      "actions": [
+        { "label": "Lihat Bagian Tentang", "href": "#tentang", "type": "scroll" }
+      ],
+      "suggestions": ["Perjalanan", "Keunggulan Yusjul", "Lihat Karya", "Domisili"]
+    },
+    {
+      "id": "experience_stats",
+      "priority": 1.9,
+      "keywords": [
+        "pengalaman",
+        "experience",
+        "perjalanan",
+        "timeline",
+        "statistik",
+        "pencapaian",
+        "track record"
+      ],
+      "reply": "Perjalanan pengembangan Yusjul:\n\n• 2024 — Sekarang: Aplikasi produksi (SaaS, POS FEFO/EOQ, signage hotel, dan otomasi AI)\n• 2023: Analisis sistem informasi, alur proses bisnis, dan desain antarmuka\n• 2022: Backend PHP & MySQL, database relasional, dan REST API\n• 2021: Pondasi pemrograman, algoritma dasar, dan web statis.",
+      "actions": [
+        { "label": "Lihat Timeline Lengkap", "href": "#tentang", "type": "scroll" }
+      ],
+      "suggestions": ["Lihat Karya", "Keunggulan Yusjul", "Layanan"]
+    },
+    {
+      "id": "why_choose",
+      "priority": 2.1,
+      "keywords": [
+        "kenapa pilih",
+        "keunggulan",
+        "kelebihan",
+        "beda dari",
+        "rekomendasi"
+      ],
+      "reply": "Keunggulan bekerja sama dengan Yusjul:\n\n• End-to-End: paham arsitektur backend, sistem bisnis nyata, sekaligus detail desain UI/UX modern\n• Terbukti Dipakai di Lapangan: membangun POS, WMS, signage hotel, dan CMS yang digunakan operasional sehari-hari\n• Kode Bersih & Cepat: responsif di mobile, ringan, dan mudah dikembangkan ke depan.",
+      "actions": [
+        { "label": "Diskusi via Email", "href": "mailto:muhammadyusufjulian@gmail.com", "type": "external" }
+      ],
+      "suggestions": ["Alur Kerja", "Harga & Estimasi", "Lihat Karya"]
+    },
+    {
+      "id": "tech_stack",
+      "priority": 1.8,
+      "keywords": [
+        "stack",
+        "tech",
+        "teknologi",
+        "skill",
+        "keahlian",
+        "bahasa",
+        "framework",
+        "next",
+        "react",
+        "typescript",
+        "tailwind",
+        "php",
+        "python",
+        "mysql"
+      ],
+      "reply": "Keahlian teknis utama Yusjul:\n\n• Frontend: React, Next.js, Astro, TypeScript, Tailwind CSS\n• Backend & DB: PHP 8 (MVC), Node.js, Express, MySQL, SQLite, Supabase\n• Otomasi & Lainnya: Python, Playwright, PWA, MikroTik RouterOS, dan integrasi AI.",
+      "actions": [
+        { "label": "Buka GitHub @yusjul", "href": "https://github.com/yusjul", "type": "external" }
+      ],
+      "suggestions": ["Integrasi AI", "Desain UI/UX", "Lihat Karya"]
+    },
+    {
+      "id": "ai_capabilities",
+      "priority": 2.0,
+      "keywords": [
+        "integrasi ai",
+        "fitur ai",
+        "chatbot",
+        "llm",
+        "kecerdasan buatan",
+        "asisten ai"
+      ],
+      "reply": "Yusjul membangun integrasi AI praktis untuk web dan operasional:\n\n• Asisten chat interaktif untuk portofolio & layanan pelanggan (seperti Yusjul AI ini)\n• Otomasi pengisian & validasi formulir (Smart AI Form Assistant)\n• Integrasi AI Action Parser di dalam workspace produktivitas (Futurestack).",
+      "actions": [
+        { "label": "Diskusi Proyek AI", "href": "mailto:muhammadyusufjulian@gmail.com", "type": "external" }
+      ],
+      "suggestions": ["Smart AI Form", "Futurestack", "Layanan"]
+    },
+    {
+      "id": "services",
+      "priority": 1.8,
+      "keywords": [
+        "layanan",
+        "service",
+        "jasa",
+        "buat web",
+        "bikin web",
+        "bikin aplikasi",
+        "buat sistem",
+        "website",
+        "landing page"
+      ],
+      "reply": "Layanan yang ditawarkan Yusjul:\n\n1. Website Modern & Company Profile + CMS mandiri\n2. Aplikasi Web & Sistem Operasional (POS FEFO/EOQ, WMS, Dashboard, Digital Signage Hotel)\n3. Integrasi AI & Otomasi Workflow\n4. Redesign UI/UX modern bergaya Editorial Glassmorphism.",
+      "actions": [
+        { "label": "Konsultasi via Email", "href": "mailto:muhammadyusufjulian@gmail.com", "type": "external" },
+        { "label": "Lihat Kontak", "href": "#kontak", "type": "scroll" }
+      ],
+      "suggestions": ["Alur Kerja", "Harga & Estimasi", "Garansi & Support"]
+    },
+    {
+      "id": "workflow_process",
+      "priority": 2.1,
+      "keywords": [
+        "alur kerja",
+        "proses",
+        "tahapan",
+        "cara order",
+        "cara pesan",
+        "revisi"
+      ],
+      "reply": "Alur pengerjaan proyek bersama Yusjul:\n\n1. Diskusi kebutuhan & fitur inti\n2. Rencana desain, struktur halaman & estimasi\n3. Pengembangan bertahap dengan preview berkala\n4. Uji coba lintas perangkat & revisi\n5. Deploy ke domain Anda & serah terima rapi.",
+      "actions": [
+        { "label": "Mulai Diskusi", "href": "mailto:muhammadyusufjulian@gmail.com", "type": "external" }
+      ],
+      "suggestions": ["Harga & Estimasi", "Garansi & Support", "Hosting & Domain"]
+    },
+    {
+      "id": "pricing_timeline",
+      "priority": 2.1,
+      "keywords": [
+        "harga",
+        "biaya",
+        "tarif",
+        "budget",
+        "price",
+        "estimasi",
+        "berapa lama",
+        "durasi",
+        "timeline"
+      ],
+      "reply": "Estimasi pengerjaan menyesuaikan kompleksitas:\n\n• Landing Page / Portofolio / Company Profile: ~1–2 minggu\n• Web App / CMS Kustom / Sistem Operasional (POS/WMS): ~3–6 minggu\n• Integrasi AI / Redesign / Fitur Kustom: fleksibel sesuai ruang lingkup.\n\nKirim detail singkat via email agar Yusjul bisa menyiapkan estimasi biaya dan jadwal terbaik.",
+      "actions": [
+        { "label": "Minta Estimasi via Email", "href": "mailto:muhammadyusufjulian@gmail.com", "type": "external" }
+      ],
+      "suggestions": ["Alur Kerja", "Garansi & Support", "Layanan"]
+    },
+    {
+      "id": "maintenance_support",
+      "priority": 2.2,
+      "keywords": [
+        "garansi",
+        "maintenance",
+        "support",
+        "perawatan",
+        "setelah selesai",
+        "bug",
+        "update fitur"
+      ],
+      "reply": "Setiap proyek dilengkapi masa pendampingan pasca-rilis agar sistem berjalan stabil dan bebas bug, serta opsi perawatan dan penambahan fitur lanjutan sesuai kebutuhan bisnis Anda.",
+      "actions": [],
+      "suggestions": ["Hosting & Domain", "Alur Kerja", "Kontak"]
+    },
+    {
+      "id": "hosting_domain",
+      "priority": 2.2,
+      "keywords": [
+        "hosting",
+        "domain",
+        "vercel",
+        "server",
+        "deploy",
+        "ssl",
+        "https"
+      ],
+      "reply": "Yusjul dapat membantu proses deployment menyeluruh hingga aktif di domain pilihan Anda — mulai dari cloud hosting modern (Vercel/VPS), pengaturan DNS, SSL/HTTPS otomatis, hingga optimasi kecepatan.",
+      "actions": [],
+      "suggestions": ["Performa & SEO", "Keamanan Web", "Alur Kerja"]
+    },
+    {
+      "id": "ui_ux_design",
+      "priority": 2.0,
+      "keywords": [
+        "desain",
+        "ui",
+        "ux",
+        "ui ux",
+        "responsif",
+        "mobile friendly",
+        "tampilan",
+        "glassmorphism"
+      ],
+      "reply": "Gaya desain Yusjul mengusung Modern Editorial Tech & Premium Glassmorphism — permukaan kaca frosted yang bersih, aksen biru kaca optik yang terukur, mendukung mode Terang/Gelap, nyaman di HP maupun desktop, serta menghormati aksesibilitas.",
+      "actions": [],
+      "suggestions": ["Performa & SEO", "Layanan", "Lihat Karya"]
+    },
+    {
+      "id": "seo_performance",
+      "priority": 2.1,
+      "keywords": [
+        "seo",
+        "cepat",
+        "loading",
+        "performa",
+        "kecepatan",
+        "lighthouse",
+        "optimasi"
+      ],
+      "reply": "Setiap proyek dibangun dengan fokus kecepatan: gambar WebP terkompresi, lazy-loading, metadata & OpenGraph rapi untuk SEO, serta animasi GPU-friendly agar mulus di mobile.",
+      "actions": [],
+      "suggestions": ["Keamanan Web", "Desain UI/UX", "Layanan"]
+    },
+    {
+      "id": "security_privacy",
+      "priority": 2.1,
+      "keywords": [
+        "keamanan",
+        "security",
+        "aman",
+        "csp",
+        "proteksi",
+        "privasi"
+      ],
+      "reply": "Yusjul menerapkan praktik keamanan produksi seperti security headers (CSP, HSTS, X-Frame-Options), autentikasi cookie bertanda tangan, proteksi CSRF/SQL Injection (PDO prepared statements), serta validasi server-side.",
+      "actions": [],
+      "suggestions": ["Hosting & Domain", "Performa & SEO", "Layanan"]
+    },
+    {
+      "id": "ecommerce_umkm",
+      "priority": 2.1,
+      "keywords": [
+        "umkm",
+        "toko online",
+        "ecommerce",
+        "katalog",
+        "jualan",
+        "bisnis",
+        "usaha"
+      ],
+      "reply": "Untuk UMKM & bisnis berkembang, Yusjul membangun website katalog/order WhatsApp, sistem kasir POS dengan kontrol stok FEFO/EOQ (NuggetStock & Depot Galon), hingga manajemen gudang (GudangKita WMS).",
+      "actions": [
+        { "label": "Diskusi Solusi Bisnis", "href": "mailto:muhammadyusufjulian@gmail.com", "type": "external" }
+      ],
+      "suggestions": ["NuggetStock", "GudangKita WMS", "Harga & Estimasi"]
+    },
+    {
+      "id": "hospitality_systems",
+      "priority": 2.1,
+      "keywords": [
+        "hospitality",
+        "hotel",
+        "perhotelan",
+        "restoran",
+        "event",
+        "acara"
+      ],
+      "reply": "Yusjul berpengalaman membangun ekosistem digital hospitality & event: Aerotel Smile Signage (TV Lobby/Banquet), Lapor IT Hotel (Smart Lock & WA Gateway), Portal Hotspot MikroTik, Spinwell QR Undian 3D, dan Undangka Studio.",
+      "actions": [
+        { "label": "Lihat Proyek Hospitality", "href": "#karya", "type": "scroll" }
+      ],
+      "suggestions": ["Aerotel Signage", "Lapor IT Hotel", "Portal Hotspot Hotel"]
+    },
+    {
+      "id": "cv_resume",
+      "priority": 2.2,
+      "keywords": [
+        "cv",
+        "resume",
+        "lamaran",
+        "biodata",
+        "rekrutmen",
+        "hrd",
+        "recruiter"
+      ],
+      "reply": "Untuk kebutuhan rekrutmen atau permintaan CV terbaru Yusjul, silakan lihat profil profesional di LinkedIn (linkedin.com/in/yusjul) atau kirim email langsung ke muhammadyusufjulian@gmail.com.",
+      "actions": [
+        { "label": "Buka LinkedIn", "href": "https://linkedin.com/in/yusjul", "type": "external" },
+        { "label": "Minta CV via Email", "href": "mailto:muhammadyusufjulian@gmail.com", "type": "external" }
+      ],
+      "suggestions": ["Perjalanan", "Lihat Karya", "Kolaborasi"]
+    },
+    {
+      "id": "github_opensource",
+      "priority": 2.1,
+      "keywords": [
+        "github",
+        "source code",
+        "repo",
+        "repository",
+        "open source"
+      ],
+      "reply": "Anda bisa melihat repositori publik dan aktivitas kode Yusjul langsung di GitHub: github.com/yusjul.",
+      "actions": [
+        { "label": "Buka GitHub @yusjul", "href": "https://github.com/yusjul", "type": "external" }
+      ],
+      "suggestions": ["Lihat Karya", "Kontak"]
+    },
+    {
+      "id": "collaboration",
+      "priority": 1.7,
+      "keywords": [
+        "kolaborasi",
+        "collaborate",
+        "freelance",
+        "kerja sama",
+        "kerjasama",
+        "hire",
+        "rekrut",
+        "partner"
+      ],
+      "reply": "Yusjul terbuka untuk kolaborasi proyek freelance, pengembangan produk digital bersama tim, maupun peluang kerja remote/full-time di bidang Fullstack Development & Sistem Operasional.",
+      "actions": [
+        { "label": "Email Langsung", "href": "mailto:muhammadyusufjulian@gmail.com", "type": "external" },
+        { "label": "LinkedIn", "href": "https://linkedin.com/in/yusjul", "type": "external" }
+      ],
+      "suggestions": ["Alur Kerja", "Harga & Estimasi", "Domisili"]
+    },
+    {
+      "id": "mentorship",
+      "priority": 2.0,
+      "keywords": [
+        "mentor",
+        "mentorship",
+        "bimbingan",
+        "sharing",
+        "tips coding",
+        "belajar coding",
+        "pemula"
+      ],
+      "reply": "Yusjul senang berbagi pengalaman seputar pengembangan web modern, sistem operasional, dan clean code. Tips utamanya: kuasai pondasi HTML/CSS/JS, pilih satu stack modern secara konsisten, lalu bangun proyek nyata yang memecahkan masalah sekitar.",
+      "actions": [
+        { "label": "Hubungi via LinkedIn", "href": "https://linkedin.com/in/yusjul", "type": "external" }
+      ],
+      "suggestions": ["Tentang Yusjul", "Lihat Karya", "Kontak"]
+    },
+    {
+      "id": "location_availability",
+      "priority": 1.9,
+      "keywords": [
+        "lokasi",
+        "domisili",
+        "alamat",
+        "makassar",
+        "remote",
+        "tersedia",
+        "available",
+        "wita"
+      ],
+      "reply": "Yusjul berdomisili di Makassar, Indonesia (WITA / UTC+8) dan melayani kolaborasi maupun proyek secara remote untuk klien di seluruh Indonesia maupun internasional.",
+      "actions": [
+        { "label": "Buka Kontak", "href": "#kontak", "type": "scroll" }
+      ],
+      "suggestions": ["Kolaborasi", "Layanan", "Kontak"]
+    },
+    {
+      "id": "language_english",
+      "priority": 2.0,
+      "keywords": [
+        "english",
+        "speak english",
+        "who is yusjul",
+        "what do you do",
+        "can you help",
+        "hire you"
+      ],
+      "reply": "Hi! I'm Yusjul AI — the portfolio assistant for Yusjul, a Fullstack Developer & Information Systems builder based in Makassar, Indonesia.\n\nExplore 17+ real-world web apps, POS/WMS systems, hotel digital signage, and AI automations here, or reach out via email (muhammadyusufjulian@gmail.com) or LinkedIn!",
+      "actions": [
+        { "label": "View Archive", "href": "#karya", "type": "scroll" },
+        { "label": "Send Email", "href": "mailto:muhammadyusufjulian@gmail.com", "type": "external" }
+      ],
+      "suggestions": ["Lihat Karya", "Layanan", "Kontak"]
+    },
+    {
+      "id": "small_talk_ai",
+      "priority": 2.1,
+      "keywords": [
+        "kamu siapa",
+        "siapa kamu",
+        "nama kamu",
+        "siapa yang buat kamu",
+        "kamu bot",
+        "apa kabar"
+      ],
+      "reply": "Kabar baik, terima kasih sudah menyapa! Saya Yusjul AI, asisten interaktif yang siap membantu Anda menjelajahi arsip karya, layanan, dan cara menghubungi Yusjul dengan lebih cepat.",
+      "actions": [],
+      "suggestions": ["Lihat Karya", "Tentang Yusjul", "Layanan", "Kontak"]
+    },
+    {
+      "id": "contact",
+      "priority": 1.4,
+      "keywords": [
+        "kontak",
+        "contact",
+        "hubungi",
+        "email",
+        "linkedin",
+        "sosmed",
+        "pesan",
+        "wa",
+        "whatsapp"
+      ],
+      "reply": "Anda dapat menghubungi Yusjul melalui:\n\n• Email: muhammadyusufjulian@gmail.com\n• LinkedIn: linkedin.com/in/yusjul\n• GitHub: github.com/yusjul\n• Link Bio: yusjul.xyz\n• Studio: undangka.my.id",
+      "actions": [
+        { "label": "Kirim Email", "href": "mailto:muhammadyusufjulian@gmail.com", "type": "external" },
+        { "label": "Buka Bagian Kontak", "href": "#kontak", "type": "scroll" }
+      ],
+      "suggestions": ["Layanan", "Harga & Estimasi", "Kolaborasi"]
+    },
+    {
+      "id": "help",
+      "priority": 1.2,
+      "keywords": [
+        "bantuan",
+        "help",
+        "bisa apa",
+        "menu",
+        "panduan",
+        "fitur",
+        "topik"
+      ],
+      "reply": "Saya Yusjul AI — Anda dapat menanyakan berbagai hal seputar portofolio ini:\n\n• Detail 17+ proyek (\"undangka\", \"nuggetstock\", \"aerotel\", \"lapor it\", \"toolsuf\", \"futurestack\", \"spinwell\", \"streamx\")\n• Profil, perjalanan & CV (\"tentang\", \"perjalanan\", \"cv\", \"lokasi\")\n• Layanan, alur kerja, harga & garansi (\"layanan\", \"alur kerja\", \"harga\", \"garansi\")\n• Topik teknis & bisnis (\"desain\", \"keamanan\", \"hosting\", \"umkm\", \"hospitality\")\n• Kontak langsung (\"kontak\", \"email\", \"github\")",
+      "actions": [],
+      "suggestions": ["Lihat Karya", "Layanan", "Alur Kerja", "Kontak"]
+    },
+    {
+      "id": "thanks",
+      "priority": 1.6,
+      "keywords": [
+        "terima kasih",
+        "makasih",
+        "thanks",
+        "thank you",
+        "mantap",
+        "keren",
+        "oke",
+        "sip"
+      ],
+      "reply": "Sama-sama! Senang bisa membantu. Jika ada proyek atau pertanyaan lain yang ingin dibahas, silakan ketik kapan saja ya.",
+      "actions": [],
+      "suggestions": ["Lihat Karya", "Kontak"]
+    },
+    {
+      "id": "goodbye",
+      "priority": 1.7,
+      "keywords": [
+        "dadah",
+        "bye",
+        "sampai jumpa",
+        "selamat tinggal",
+        "cukup",
+        "selesai",
+        "pamit"
+      ],
+      "reply": "Terima kasih sudah menjelajahi arsip karya Yusjul! Sampai jumpa lagi — jangan ragu menghubungi lewat email atau LinkedIn kapan pun dibutuhkan.",
+      "actions": [
+        { "label": "Kirim Email", "href": "mailto:muhammadyusufjulian@gmail.com", "type": "external" }
+      ],
+      "suggestions": ["Lihat Karya", "Kontak"]
+    },
+    {
+      "id": "greeting",
+      "priority": 1.0,
+      "keywords": [
+        "halo",
+        "hallo",
+        "hai",
+        "hi",
+        "hello",
+        "pagi",
+        "siang",
+        "sore",
+        "malam",
+        "assalamualaikum",
+        "permisi",
+        "p"
+      ],
+      "reply": "Halo! Selamat datang di arsip karya Yusjul. Saya Yusjul AI — ingin menanyakan detail proyek tertentu, layanan & estimasi, atau kontak Yusjul?",
+      "actions": [],
+      "suggestions": ["Lihat Karya", "Layanan", "Alur Kerja", "Kontak"]
+    }
+  ],
+  "fallback": {
+    "id": "fallback",
+    "reply": "Terima kasih atas pertanyaannya! Saat ini Yusjul AI menggunakan basis pengetahuan arsip portofolio sehingga belum memiliki jawaban khusus untuk topik tersebut.\n\nCoba tanyakan nama proyek (Undangka, NuggetStock, Aerotel, Lapor IT, ToolSuf, Futurestack, Spinwell), layanan, alur kerja, estimasi, CV, atau kontak langsung Yusjul.",
+    "actions": [
+      { "label": "Buka Arsip Karya", "href": "#karya", "type": "scroll" },
+      { "label": "Kirim Email", "href": "mailto:muhammadyusufjulian@gmail.com", "type": "external" }
+    ],
+    "suggestions": ["Lihat Karya", "Layanan", "Alur Kerja", "Bantuan"]
+  }
+}
