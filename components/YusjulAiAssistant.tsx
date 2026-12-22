@@ -83,7 +83,7 @@ export function YusjulAiAssistant({
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
 
-  const listEndRef = useRef<HTMLDivElement>(null);
+  const messagesRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const msgCounterRef = useRef(0);
 
@@ -98,12 +98,54 @@ export function YusjulAiAssistant({
       if (e.key === "Escape") onOpenChange(false);
     };
     window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
+
+    const isMobile = window.innerWidth < 768;
+    let savedScrollY = 0;
+    const prevBodyStyle = {
+      position: document.body.style.position,
+      top: document.body.style.top,
+      left: document.body.style.left,
+      right: document.body.style.right,
+      overflow: document.body.style.overflow,
+      width: document.body.style.width,
+    };
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+
+    if (isMobile) {
+      savedScrollY = window.scrollY;
+      document.documentElement.style.overflow = "hidden";
+      document.body.style.overflow = "hidden";
+      document.body.style.position = "fixed";
+      document.body.style.top = `-${savedScrollY}px`;
+      document.body.style.left = "0";
+      document.body.style.right = "0";
+      document.body.style.width = "100%";
+    }
+
+    return () => {
+      window.removeEventListener("keydown", handleKey);
+      if (isMobile) {
+        document.documentElement.style.overflow = prevHtmlOverflow;
+        document.body.style.position = prevBodyStyle.position;
+        document.body.style.top = prevBodyStyle.top;
+        document.body.style.left = prevBodyStyle.left;
+        document.body.style.right = prevBodyStyle.right;
+        document.body.style.overflow = prevBodyStyle.overflow;
+        document.body.style.width = prevBodyStyle.width;
+        const prevScrollBehavior = document.documentElement.style.scrollBehavior;
+        document.documentElement.style.scrollBehavior = "auto";
+        window.scrollTo(0, savedScrollY);
+        document.documentElement.style.scrollBehavior = prevScrollBehavior;
+      }
+    };
   }, [isOpen, onOpenChange]);
 
   useEffect(() => {
-    if (isOpen) {
-      listEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (isOpen && messagesRef.current) {
+      messagesRef.current.scrollTo({
+        top: messagesRef.current.scrollHeight,
+        behavior: "smooth",
+      });
     }
   }, [messages, isTyping, isOpen]);
 
@@ -185,10 +227,13 @@ export function YusjulAiAssistant({
 
   const handleScrollAction = (href: string) => {
     if (href.startsWith("#")) {
-      const target = document.querySelector(href);
-      target?.scrollIntoView({ behavior: "smooth" });
       if (window.innerWidth < 768) {
         onOpenChange(false);
+        requestAnimationFrame(() => {
+          document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+        });
+      } else {
+        document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
       }
     }
   };
@@ -208,10 +253,10 @@ export function YusjulAiAssistant({
               "--shimmer-delay": "3s",
             } as React.CSSProperties
           }
-          className="glass-modal glass-shimmer mb-3 flex w-[calc(100vw-2rem)] max-w-[388px] flex-col rounded-[26px] text-ink"
+          className="glass-modal glass-shimmer overscroll-contain mb-3 flex w-[calc(100vw-2rem)] max-w-[388px] flex-col rounded-[26px] text-ink"
         >
           {/* Header */}
-          <div className="relative z-10 flex items-center justify-between border-b border-blue-500/12 px-4 py-3.5 dark:border-blue-200/[0.1]">
+          <div className="relative z-10 flex touch-none items-center justify-between border-b border-blue-500/12 px-4 py-3.5 dark:border-blue-200/[0.1]">
             <div className="flex items-center gap-3">
               <YusjulAiOrb size="sm" animate={false} blink showOrbit={false} />
               <div>
@@ -256,7 +301,10 @@ export function YusjulAiAssistant({
           </div>
 
           {/* Messages Area */}
-          <div className="relative z-10 max-h-[340px] sm:max-h-[370px] space-y-3 overflow-y-auto px-4 py-4 no-scrollbar">
+          <div
+            ref={messagesRef}
+            className="relative z-10 max-h-[340px] sm:max-h-[370px] space-y-3 overflow-y-auto overscroll-contain touch-pan-y px-4 py-4 no-scrollbar"
+          >
             {messages.map((msg) => (
               <div
                 key={msg.id}
@@ -360,12 +408,10 @@ export function YusjulAiAssistant({
                 <WavyTypingText className="text-[12px] font-medium text-blue-700/90 dark:text-blue-200/90" />
               </div>
             )}
-
-            <div ref={listEndRef} />
           </div>
 
           {/* Input Bar & Footer */}
-          <div className="relative z-10 border-t border-blue-500/12 px-3.5 pb-3 pt-3 dark:border-blue-200/[0.08]">
+          <div className="relative z-10 touch-none border-t border-blue-500/12 px-3.5 pb-3 pt-3 dark:border-blue-200/[0.08]">
             <form onSubmit={handleSubmit} className="flex items-center gap-2">
               <div className="flex flex-1 items-center gap-2 rounded-full border border-blue-500/20 bg-white/85 px-3.5 py-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] focus-within:border-blue-500/50 dark:border-blue-200/15 dark:bg-[#070d1b]/80 dark:shadow-[inset_0_1px_0_rgba(226,238,255,0.08)] dark:focus-within:border-blue-400/45">
                 <Sparkles className="h-3.5 w-3.5 shrink-0 text-blue-600 dark:text-blue-400/90" />
